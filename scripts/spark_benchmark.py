@@ -1,15 +1,19 @@
+""" benchmarking data types using spark queries"""
 import argparse
 import csv
 import time
+
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import col
 
 
 def now_ms():
+    """Return the current time in milliseconds."""
     return int(time.time() * 1000)
 
 
 def benchmark_operation(name, func, repeats):
+    """Benchmark a function and return timing statistics"""
     times = []
     error = ""
 
@@ -20,8 +24,8 @@ def benchmark_operation(name, func, repeats):
             _ = result
             end = now_ms()
             times.append(end - start)
-        except Exception as e:
-            error = str(e).replace("\n", " ").replace(",", ";")
+        except Exception as exception:  # pylint: disable=broad-except
+            error = str(exception).replace("\n", " ").replace(",", ";")
             break
 
     if error:
@@ -49,6 +53,7 @@ def benchmark_operation(name, func, repeats):
 
 
 def read_table(spark, fmt, path):
+    """Read a Spark table from Avro or Parquet format."""
     if fmt == "avro":
         return spark.read.format("avro").load(path)
     if fmt == "parquet":
@@ -56,7 +61,8 @@ def read_table(spark, fmt, path):
     raise ValueError(f"Unsupported format: {fmt}")
 
 
-def main():
+def main():  # pylint: disable=too-many-locals
+    """Run Spark benchmarks and write the results to a CSV file."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--base-hdfs-dir", required=True)
     parser.add_argument("--repeats", type=int, default=4)
@@ -95,8 +101,8 @@ def main():
             print(f"Benchmarking {combo_name} -> {table_path}")
 
             try:
-                df = read_table(spark, fmt, table_path)
-            except Exception as e:
+                data_frame = read_table(spark, fmt, table_path)
+            except Exception as exception:  # pylint: disable=broad-except
                 results.append({
                     "format": fmt,
                     "codec": codec,
@@ -107,34 +113,40 @@ def main():
                     "max_ms": "",
                     "runs_ms": "",
                     "status": "ERROR",
-                    "error": str(e).replace("\n", " ").replace(",", ";"),
+                    "error": str(exception).replace("\n", " ").replace(",", ";"),
                 })
                 continue
 
             ops = []
             ops.append(
-                benchmark_operation("full_count", lambda: df.count(), args.repeats)
+                benchmark_operation("full_count", data_frame.count, args.repeats)
             )
 
             if table == "traffic_crashes_crashes":
                 ops.append(
                     benchmark_operation(
                         "filter_crash_month_eq_1",
-                        lambda: df.filter(col("crash_month") == 1).count(),
+                        lambda dataframe=data_frame: dataframe.filter(
+                            col("crash_month") == 1
+                        ).count(),
                         args.repeats
                     )
                 )
                 ops.append(
                     benchmark_operation(
                         "group_by_crash_month",
-                        lambda: df.groupBy("crash_month").count().limit(100).count(),
+                        lambda dataframe=data_frame: dataframe.groupBy(
+                            "crash_month"
+                        ).count().limit(100).count(),
                         args.repeats
                     )
                 )
                 ops.append(
                     benchmark_operation(
                         "sort_by_crash_date_limit_1000",
-                        lambda: df.orderBy(col("crash_date")).limit(1000).take(1000),
+                        lambda dataframe=data_frame: dataframe.orderBy(
+                            col("crash_date")
+                        ).limit(1000).take(1000),
                         args.repeats
                     )
                 )
@@ -143,21 +155,27 @@ def main():
                 ops.append(
                     benchmark_operation(
                         "filter_sex_eq_M",
-                        lambda: df.filter(col("sex") == "M").count(),
+                        lambda dataframe=data_frame: dataframe.filter(
+                            col("sex") == "M"
+                        ).count(),
                         args.repeats
                     )
                 )
                 ops.append(
                     benchmark_operation(
                         "group_by_sex",
-                        lambda: df.groupBy("sex").count().limit(100).count(),
+                        lambda dataframe=data_frame: dataframe.groupBy(
+                            "sex"
+                        ).count().limit(100).count(),
                         args.repeats
                     )
                 )
                 ops.append(
                     benchmark_operation(
                         "sort_by_age_limit_1000",
-                        lambda: df.orderBy(col("age")).limit(1000).take(1000),
+                        lambda dataframe=data_frame: dataframe.orderBy(
+                            col("age")
+                        ).limit(1000).take(1000),
                         args.repeats
                     )
                 )
@@ -166,42 +184,48 @@ def main():
                 ops.append(
                     benchmark_operation(
                         "filter_vehicle_year_ge_2015",
-                        lambda: df.filter(col("vehicle_year") >= 2015).count(),
+                        lambda dataframe=data_frame: dataframe.filter(
+                            col("vehicle_year") >= 2015
+                        ).count(),
                         args.repeats
                     )
                 )
                 ops.append(
                     benchmark_operation(
                         "group_by_unit_type",
-                        lambda: df.groupBy("unit_type").count().limit(100).count(),
+                        lambda dataframe=data_frame: dataframe.groupBy(
+                            "unit_type"
+                        ).count().limit(100).count(),
                         args.repeats
                     )
                 )
                 ops.append(
                     benchmark_operation(
                         "sort_by_vehicle_year_limit_1000",
-                        lambda: df.orderBy(col("vehicle_year")).limit(1000).take(1000),
+                        lambda dataframe=data_frame: dataframe.orderBy(
+                            col("vehicle_year")
+                        ).limit(1000).take(1000),
                         args.repeats
                     )
                 )
 
-            for op in ops:
+            for operation in ops:
                 results.append({
                     "format": fmt,
                     "codec": codec,
                     "table": table,
-                    "operation": op["operation"],
-                    "avg_ms": op["avg_ms"],
-                    "min_ms": op["min_ms"],
-                    "max_ms": op["max_ms"],
-                    "runs_ms": op["runs_ms"],
-                    "status": op["status"],
-                    "error": op["error"],
+                    "operation": operation["operation"],
+                    "avg_ms": operation["avg_ms"],
+                    "min_ms": operation["min_ms"],
+                    "max_ms": operation["max_ms"],
+                    "runs_ms": operation["runs_ms"],
+                    "status": operation["status"],
+                    "error": operation["error"],
                 })
 
-    with open(args.output, "w", newline="") as f:
+    with open(args.output, "w", newline="", encoding="utf-8") as output_file:
         writer = csv.DictWriter(
-            f,
+            output_file,
             fieldnames=[
                 "format", "codec", "table", "operation",
                 "avg_ms", "min_ms", "max_ms", "runs_ms",
