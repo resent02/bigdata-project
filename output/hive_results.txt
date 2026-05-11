@@ -1,0 +1,665 @@
+log4j:WARN No appenders could be found for logger (org.apache.hadoop.util.Shell).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+Connecting to jdbc:hive2://hadoop-03.uni.innopolis.ru:10001
+Connected to: Apache Hive (version 3.1.3)
+Driver: Hive JDBC (version 2.3.9)
+Transaction isolation: TRANSACTION_REPEATABLE_READ
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> DROP DATABASE IF EXISTS team33_projectdb CASCADE;
+INFO  : Compiling command(queryId=hive_20260511134139_599a092c-19bd-490f-935a-0bfeface41ac): DROP DATABASE IF EXISTS team33_projectdb CASCADE
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Returning Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : EXPLAIN output for queryid hive_20260511134139_599a092c-19bd-490f-935a-0bfeface41ac : STAGE DEPENDENCIES:
+  Stage-0 is a root stage [DDL]
+
+STAGE PLANS:
+  Stage: Stage-0
+
+
+INFO  : Completed compiling command(queryId=hive_20260511134139_599a092c-19bd-490f-935a-0bfeface41ac); Time taken: 0.145 seconds
+INFO  : Executing command(queryId=hive_20260511134139_599a092c-19bd-490f-935a-0bfeface41ac): DROP DATABASE IF EXISTS team33_projectdb CASCADE
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=hive_20260511134139_599a092c-19bd-490f-935a-0bfeface41ac); Time taken: 0.528 seconds
+INFO  : OK
+No rows affected (0.773 seconds)
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> 
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> CREATE DATABASE team33_projectdb LOCATION '/user/team33/project/hive/warehouse';
+INFO  : Compiling command(queryId=hive_20260511134140_7e117dd1-dfa5-46ed-ac63-9c352fba555a): CREATE DATABASE team33_projectdb LOCATION '/user/team33/project/hive/warehouse'
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Returning Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : EXPLAIN output for queryid hive_20260511134140_7e117dd1-dfa5-46ed-ac63-9c352fba555a : STAGE DEPENDENCIES:
+  Stage-0 is a root stage [DDL]
+
+STAGE PLANS:
+  Stage: Stage-0
+
+
+INFO  : Completed compiling command(queryId=hive_20260511134140_7e117dd1-dfa5-46ed-ac63-9c352fba555a); Time taken: 0.032 seconds
+INFO  : Executing command(queryId=hive_20260511134140_7e117dd1-dfa5-46ed-ac63-9c352fba555a): CREATE DATABASE team33_projectdb LOCATION '/user/team33/project/hive/warehouse'
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=hive_20260511134140_7e117dd1-dfa5-46ed-ac63-9c352fba555a); Time taken: 0.014 seconds
+INFO  : OK
+No rows affected (0.067 seconds)
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> USE team33_projectdb;
+INFO  : Compiling command(queryId=hive_20260511134140_3d6b73b6-b953-454d-bda2-c88f6710d078): USE team33_projectdb
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Returning Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : EXPLAIN output for queryid hive_20260511134140_3d6b73b6-b953-454d-bda2-c88f6710d078 : STAGE DEPENDENCIES:
+  Stage-0 is a root stage [DDL]
+
+STAGE PLANS:
+  Stage: Stage-0
+
+
+INFO  : Completed compiling command(queryId=hive_20260511134140_3d6b73b6-b953-454d-bda2-c88f6710d078); Time taken: 0.015 seconds
+INFO  : Executing command(queryId=hive_20260511134140_3d6b73b6-b953-454d-bda2-c88f6710d078): USE team33_projectdb
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=hive_20260511134140_3d6b73b6-b953-454d-bda2-c88f6710d078); Time taken: 0.007 seconds
+INFO  : OK
+No rows affected (0.026 seconds)
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> 
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> DROP TABLE IF EXISTS crashes;
+INFO  : Compiling command(queryId=hive_20260511134140_3db7ea58-723a-4308-85b1-1cf1ef0e1e31): DROP TABLE IF EXISTS crashes
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Returning Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : EXPLAIN output for queryid hive_20260511134140_3db7ea58-723a-4308-85b1-1cf1ef0e1e31 : STAGE DEPENDENCIES:
+  Stage-0 is a root stage [DDL]
+
+STAGE PLANS:
+  Stage: Stage-0
+      Drop Table Operator:
+        Drop Table
+          table: crashes
+
+
+INFO  : Completed compiling command(queryId=hive_20260511134140_3db7ea58-723a-4308-85b1-1cf1ef0e1e31); Time taken: 0.039 seconds
+INFO  : Executing command(queryId=hive_20260511134140_3db7ea58-723a-4308-85b1-1cf1ef0e1e31): DROP TABLE IF EXISTS crashes
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=hive_20260511134140_3db7ea58-723a-4308-85b1-1cf1ef0e1e31); Time taken: 0.005 seconds
+INFO  : OK
+No rows affected (0.08 seconds)
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> DROP TABLE IF EXISTS vehicles;
+INFO  : Compiling command(queryId=hive_20260511134140_75bb6e0e-8d80-4afc-b896-0895302e16f5): DROP TABLE IF EXISTS vehicles
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Returning Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : EXPLAIN output for queryid hive_20260511134140_75bb6e0e-8d80-4afc-b896-0895302e16f5 : STAGE DEPENDENCIES:
+  Stage-0 is a root stage [DDL]
+
+STAGE PLANS:
+  Stage: Stage-0
+      Drop Table Operator:
+        Drop Table
+          table: vehicles
+
+
+INFO  : Completed compiling command(queryId=hive_20260511134140_75bb6e0e-8d80-4afc-b896-0895302e16f5); Time taken: 0.037 seconds
+INFO  : Executing command(queryId=hive_20260511134140_75bb6e0e-8d80-4afc-b896-0895302e16f5): DROP TABLE IF EXISTS vehicles
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=hive_20260511134140_75bb6e0e-8d80-4afc-b896-0895302e16f5); Time taken: 0.004 seconds
+INFO  : OK
+No rows affected (0.061 seconds)
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> DROP TABLE IF EXISTS people;
+INFO  : Compiling command(queryId=hive_20260511134141_02457bce-5879-4a5f-ac8f-d53dc39ac697): DROP TABLE IF EXISTS people
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Returning Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : EXPLAIN output for queryid hive_20260511134141_02457bce-5879-4a5f-ac8f-d53dc39ac697 : STAGE DEPENDENCIES:
+  Stage-0 is a root stage [DDL]
+
+STAGE PLANS:
+  Stage: Stage-0
+      Drop Table Operator:
+        Drop Table
+          table: people
+
+
+INFO  : Completed compiling command(queryId=hive_20260511134141_02457bce-5879-4a5f-ac8f-d53dc39ac697); Time taken: 0.029 seconds
+INFO  : Executing command(queryId=hive_20260511134141_02457bce-5879-4a5f-ac8f-d53dc39ac697): DROP TABLE IF EXISTS people
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=hive_20260511134141_02457bce-5879-4a5f-ac8f-d53dc39ac697); Time taken: 0.004 seconds
+INFO  : OK
+No rows affected (0.056 seconds)
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> 
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> CREATE EXTERNAL TABLE crashes (
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_RECORD_ID STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_DATE_EST_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_DATE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   POSTED_SPEED_LIMIT BIGINT,
+. . . . . . . . . . . . . . . . . . . . . . .>   TRAFFIC_CONTROL_DEVICE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   DEVICE_CONDITION STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   WEATHER_CONDITION STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   LIGHTING_CONDITION STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   FIRST_CRASH_TYPE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   TRAFFICWAY_TYPE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   LANE_CNT DOUBLE,
+. . . . . . . . . . . . . . . . . . . . . . .>   ALIGNMENT STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   ROADWAY_SURFACE_COND STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   ROAD_DEFECT STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   REPORT_TYPE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_TYPE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   INTERSECTION_RELATED_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   NOT_RIGHT_OF_WAY_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   HIT_AND_RUN_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   DAMAGE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   DATE_POLICE_NOTIFIED STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   PRIM_CONTRIBUTORY_CAUSE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   SEC_CONTRIBUTORY_CAUSE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   STREET_NO BIGINT,
+. . . . . . . . . . . . . . . . . . . . . . .>   STREET_DIRECTION STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   STREET_NAME STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   BEAT_OF_OCCURRENCE BIGINT,
+. . . . . . . . . . . . . . . . . . . . . . .>   PHOTOS_TAKEN_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   STATEMENTS_TAKEN_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   DOORING_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   WORK_ZONE_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   WORK_ZONE_TYPE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   WORKERS_PRESENT_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   NUM_UNITS BIGINT,
+. . . . . . . . . . . . . . . . . . . . . . .>   MOST_SEVERE_INJURY STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   INJURIES_TOTAL DOUBLE,
+. . . . . . . . . . . . . . . . . . . . . . .>   INJURIES_FATAL DOUBLE,
+. . . . . . . . . . . . . . . . . . . . . . .>   INJURIES_INCAPACITATING DOUBLE,
+. . . . . . . . . . . . . . . . . . . . . . .>   INJURIES_NON_INCAPACITATING DOUBLE,
+. . . . . . . . . . . . . . . . . . . . . . .>   INJURIES_REPORTED_NOT_EVIDENT DOUBLE,
+. . . . . . . . . . . . . . . . . . . . . . .>   INJURIES_NO_INDICATION DOUBLE,
+. . . . . . . . . . . . . . . . . . . . . . .>   INJURIES_UNKNOWN DOUBLE,
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_HOUR BIGINT,
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_DAY_OF_WEEK BIGINT,
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_MONTH BIGINT,
+. . . . . . . . . . . . . . . . . . . . . . .>   LATITUDE DOUBLE,
+. . . . . . . . . . . . . . . . . . . . . . .>   LONGITUDE DOUBLE,
+. . . . . . . . . . . . . . . . . . . . . . .>   LOCATION STRING
+. . . . . . . . . . . . . . . . . . . . . . .> ) STORED AS PARQUET
+. . . . . . . . . . . . . . . . . . . . . . .> LOCATION '/user/team33/project/warehouse/traffic_crashes_crashes';
+INFO  : Compiling command(queryId=hive_20260511134141_e185c7e0-896e-466b-a1b5-594ad4bc553c): CREATE EXTERNAL TABLE crashes (
+CRASH_RECORD_ID STRING,
+CRASH_DATE_EST_I STRING,
+CRASH_DATE STRING,
+POSTED_SPEED_LIMIT BIGINT,
+TRAFFIC_CONTROL_DEVICE STRING,
+DEVICE_CONDITION STRING,
+WEATHER_CONDITION STRING,
+LIGHTING_CONDITION STRING,
+FIRST_CRASH_TYPE STRING,
+TRAFFICWAY_TYPE STRING,
+LANE_CNT DOUBLE,
+ALIGNMENT STRING,
+ROADWAY_SURFACE_COND STRING,
+ROAD_DEFECT STRING,
+REPORT_TYPE STRING,
+CRASH_TYPE STRING,
+INTERSECTION_RELATED_I STRING,
+NOT_RIGHT_OF_WAY_I STRING,
+HIT_AND_RUN_I STRING,
+DAMAGE STRING,
+DATE_POLICE_NOTIFIED STRING,
+PRIM_CONTRIBUTORY_CAUSE STRING,
+SEC_CONTRIBUTORY_CAUSE STRING,
+STREET_NO BIGINT,
+STREET_DIRECTION STRING,
+STREET_NAME STRING,
+BEAT_OF_OCCURRENCE BIGINT,
+PHOTOS_TAKEN_I STRING,
+STATEMENTS_TAKEN_I STRING,
+DOORING_I STRING,
+WORK_ZONE_I STRING,
+WORK_ZONE_TYPE STRING,
+WORKERS_PRESENT_I STRING,
+NUM_UNITS BIGINT,
+MOST_SEVERE_INJURY STRING,
+INJURIES_TOTAL DOUBLE,
+INJURIES_FATAL DOUBLE,
+INJURIES_INCAPACITATING DOUBLE,
+INJURIES_NON_INCAPACITATING DOUBLE,
+INJURIES_REPORTED_NOT_EVIDENT DOUBLE,
+INJURIES_NO_INDICATION DOUBLE,
+INJURIES_UNKNOWN DOUBLE,
+CRASH_HOUR BIGINT,
+CRASH_DAY_OF_WEEK BIGINT,
+CRASH_MONTH BIGINT,
+LATITUDE DOUBLE,
+LONGITUDE DOUBLE,
+LOCATION STRING
+) STORED AS PARQUET
+LOCATION '/user/team33/project/warehouse/traffic_crashes_crashes'
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Returning Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : EXPLAIN output for queryid hive_20260511134141_e185c7e0-896e-466b-a1b5-594ad4bc553c : STAGE DEPENDENCIES:
+  Stage-0 is a root stage [DDL]
+
+STAGE PLANS:
+  Stage: Stage-0
+      Create Table Operator:
+        Create Table
+          columns: crash_record_id string, crash_date_est_i string, crash_date string, posted_speed_limit bigint, traffic_control_device string, device_condition string, weather_condition string, lighting_condition string, first_crash_type string, trafficway_type string, lane_cnt double, alignment string, roadway_surface_cond string, road_defect string, report_type string, crash_type string, intersection_related_i string, not_right_of_way_i string, hit_and_run_i string, damage string, date_police_notified string, prim_contributory_cause string, sec_contributory_cause string, street_no bigint, street_direction string, street_name string, beat_of_occurrence bigint, photos_taken_i string, statements_taken_i string, dooring_i string, work_zone_i string, work_zone_type string, workers_present_i string, num_units bigint, most_severe_injury string, injuries_total double, injuries_fatal double, injuries_incapacitating double, injuries_non_incapacitating double, injuries_reported_not_evident double, injuries_no_indication double, injuries_unknown double, crash_hour bigint, crash_day_of_week bigint, crash_month bigint, latitude double, longitude double, location string
+          input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+          location: /user/team33/project/warehouse/traffic_crashes_crashes
+          output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+          serde name: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+          name: team33_projectdb.crashes
+          isExternal: true
+
+
+INFO  : Completed compiling command(queryId=hive_20260511134141_e185c7e0-896e-466b-a1b5-594ad4bc553c); Time taken: 0.032 seconds
+INFO  : Executing command(queryId=hive_20260511134141_e185c7e0-896e-466b-a1b5-594ad4bc553c): CREATE EXTERNAL TABLE crashes (
+CRASH_RECORD_ID STRING,
+CRASH_DATE_EST_I STRING,
+CRASH_DATE STRING,
+POSTED_SPEED_LIMIT BIGINT,
+TRAFFIC_CONTROL_DEVICE STRING,
+DEVICE_CONDITION STRING,
+WEATHER_CONDITION STRING,
+LIGHTING_CONDITION STRING,
+FIRST_CRASH_TYPE STRING,
+TRAFFICWAY_TYPE STRING,
+LANE_CNT DOUBLE,
+ALIGNMENT STRING,
+ROADWAY_SURFACE_COND STRING,
+ROAD_DEFECT STRING,
+REPORT_TYPE STRING,
+CRASH_TYPE STRING,
+INTERSECTION_RELATED_I STRING,
+NOT_RIGHT_OF_WAY_I STRING,
+HIT_AND_RUN_I STRING,
+DAMAGE STRING,
+DATE_POLICE_NOTIFIED STRING,
+PRIM_CONTRIBUTORY_CAUSE STRING,
+SEC_CONTRIBUTORY_CAUSE STRING,
+STREET_NO BIGINT,
+STREET_DIRECTION STRING,
+STREET_NAME STRING,
+BEAT_OF_OCCURRENCE BIGINT,
+PHOTOS_TAKEN_I STRING,
+STATEMENTS_TAKEN_I STRING,
+DOORING_I STRING,
+WORK_ZONE_I STRING,
+WORK_ZONE_TYPE STRING,
+WORKERS_PRESENT_I STRING,
+NUM_UNITS BIGINT,
+MOST_SEVERE_INJURY STRING,
+INJURIES_TOTAL DOUBLE,
+INJURIES_FATAL DOUBLE,
+INJURIES_INCAPACITATING DOUBLE,
+INJURIES_NON_INCAPACITATING DOUBLE,
+INJURIES_REPORTED_NOT_EVIDENT DOUBLE,
+INJURIES_NO_INDICATION DOUBLE,
+INJURIES_UNKNOWN DOUBLE,
+CRASH_HOUR BIGINT,
+CRASH_DAY_OF_WEEK BIGINT,
+CRASH_MONTH BIGINT,
+LATITUDE DOUBLE,
+LONGITUDE DOUBLE,
+LOCATION STRING
+) STORED AS PARQUET
+LOCATION '/user/team33/project/warehouse/traffic_crashes_crashes'
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=hive_20260511134141_e185c7e0-896e-466b-a1b5-594ad4bc553c); Time taken: 0.056 seconds
+INFO  : OK
+No rows affected (0.123 seconds)
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> 
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> CREATE EXTERNAL TABLE vehicles (
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_UNIT_ID BIGINT,
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_RECORD_ID STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_DATE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   UNIT_NO BIGINT,
+. . . . . . . . . . . . . . . . . . . . . . .>   UNIT_TYPE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   NUM_PASSENGERS DOUBLE,
+. . . . . . . . . . . . . . . . . . . . . . .>   VEHICLE_ID BIGINT,
+. . . . . . . . . . . . . . . . . . . . . . .>   CMRC_VEH_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   MAKE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   MODEL STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   LIC_PLATE_STATE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   VEHICLE_YEAR BIGINT,
+. . . . . . . . . . . . . . . . . . . . . . .>   VEHICLE_DEFECT STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   VEHICLE_TYPE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   VEHICLE_USE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   TRAVEL_DIRECTION STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   MANEUVER STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   TOWED_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   FIRE_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   OCCUPANT_CNT DOUBLE,
+. . . . . . . . . . . . . . . . . . . . . . .>   EXCEED_SPEED_LIMIT_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   TOWED_BY STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   TOWED_TO STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   AREA_00_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   AREA_01_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   AREA_02_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   AREA_03_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   AREA_04_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   AREA_05_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   AREA_06_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   AREA_07_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   AREA_08_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   AREA_09_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   AREA_10_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   AREA_11_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   AREA_12_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   AREA_99_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   FIRST_CONTACT_POINT STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   CMV_ID BIGINT,
+. . . . . . . . . . . . . . . . . . . . . . .>   USDOT_NO STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   CCMC_NO STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   ILCC_NO STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   COMMERCIAL_SRC STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   GVWR DOUBLE,
+. . . . . . . . . . . . . . . . . . . . . . .>   CARRIER_NAME STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   CARRIER_STATE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   CARRIER_CITY STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   HAZMAT_PLACARDS_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   HAZMAT_NAME STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   UN_NO STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   HAZMAT_PRESENT_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   HAZMAT_REPORT_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   HAZMAT_REPORT_NO STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   MCS_REPORT_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   MCS_REPORT_NO STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   HAZMAT_VIO_CAUSE_CRASH_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   MCS_VIO_CAUSE_CRASH_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   IDOT_PERMIT_NO STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   WIDE_LOAD_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   TRAILER1_WIDTH STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   TRAILER2_WIDTH STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   TRAILER1_LENGTH DOUBLE,
+. . . . . . . . . . . . . . . . . . . . . . .>   TRAILER2_LENGTH DOUBLE,
+. . . . . . . . . . . . . . . . . . . . . . .>   TOTAL_VEHICLE_LENGTH DOUBLE,
+. . . . . . . . . . . . . . . . . . . . . . .>   AXLE_CNT DOUBLE,
+. . . . . . . . . . . . . . . . . . . . . . .>   VEHICLE_CONFIG STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   CARGO_BODY_TYPE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   LOAD_TYPE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   HAZMAT_OUT_OF_SERVICE_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   MCS_OUT_OF_SERVICE_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   HAZMAT_CLASS STRING
+. . . . . . . . . . . . . . . . . . . . . . .> ) STORED AS PARQUET
+. . . . . . . . . . . . . . . . . . . . . . .> LOCATION '/user/team33/project/warehouse/traffic_crashes_vehicles';
+INFO  : Compiling command(queryId=hive_20260511134141_62c614cc-a0ce-431a-b2ce-1f88dd19ae92): CREATE EXTERNAL TABLE vehicles (
+CRASH_UNIT_ID BIGINT,
+CRASH_RECORD_ID STRING,
+CRASH_DATE STRING,
+UNIT_NO BIGINT,
+UNIT_TYPE STRING,
+NUM_PASSENGERS DOUBLE,
+VEHICLE_ID BIGINT,
+CMRC_VEH_I STRING,
+MAKE STRING,
+MODEL STRING,
+LIC_PLATE_STATE STRING,
+VEHICLE_YEAR BIGINT,
+VEHICLE_DEFECT STRING,
+VEHICLE_TYPE STRING,
+VEHICLE_USE STRING,
+TRAVEL_DIRECTION STRING,
+MANEUVER STRING,
+TOWED_I STRING,
+FIRE_I STRING,
+OCCUPANT_CNT DOUBLE,
+EXCEED_SPEED_LIMIT_I STRING,
+TOWED_BY STRING,
+TOWED_TO STRING,
+AREA_00_I STRING,
+AREA_01_I STRING,
+AREA_02_I STRING,
+AREA_03_I STRING,
+AREA_04_I STRING,
+AREA_05_I STRING,
+AREA_06_I STRING,
+AREA_07_I STRING,
+AREA_08_I STRING,
+AREA_09_I STRING,
+AREA_10_I STRING,
+AREA_11_I STRING,
+AREA_12_I STRING,
+AREA_99_I STRING,
+FIRST_CONTACT_POINT STRING,
+CMV_ID BIGINT,
+USDOT_NO STRING,
+CCMC_NO STRING,
+ILCC_NO STRING,
+COMMERCIAL_SRC STRING,
+GVWR DOUBLE,
+CARRIER_NAME STRING,
+CARRIER_STATE STRING,
+CARRIER_CITY STRING,
+HAZMAT_PLACARDS_I STRING,
+HAZMAT_NAME STRING,
+UN_NO STRING,
+HAZMAT_PRESENT_I STRING,
+HAZMAT_REPORT_I STRING,
+HAZMAT_REPORT_NO STRING,
+MCS_REPORT_I STRING,
+MCS_REPORT_NO STRING,
+HAZMAT_VIO_CAUSE_CRASH_I STRING,
+MCS_VIO_CAUSE_CRASH_I STRING,
+IDOT_PERMIT_NO STRING,
+WIDE_LOAD_I STRING,
+TRAILER1_WIDTH STRING,
+TRAILER2_WIDTH STRING,
+TRAILER1_LENGTH DOUBLE,
+TRAILER2_LENGTH DOUBLE,
+TOTAL_VEHICLE_LENGTH DOUBLE,
+AXLE_CNT DOUBLE,
+VEHICLE_CONFIG STRING,
+CARGO_BODY_TYPE STRING,
+LOAD_TYPE STRING,
+HAZMAT_OUT_OF_SERVICE_I STRING,
+MCS_OUT_OF_SERVICE_I STRING,
+HAZMAT_CLASS STRING
+) STORED AS PARQUET
+LOCATION '/user/team33/project/warehouse/traffic_crashes_vehicles'
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Returning Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : EXPLAIN output for queryid hive_20260511134141_62c614cc-a0ce-431a-b2ce-1f88dd19ae92 : STAGE DEPENDENCIES:
+  Stage-0 is a root stage [DDL]
+
+STAGE PLANS:
+  Stage: Stage-0
+      Create Table Operator:
+        Create Table
+          columns: crash_unit_id bigint, crash_record_id string, crash_date string, unit_no bigint, unit_type string, num_passengers double, vehicle_id bigint, cmrc_veh_i string, make string, model string, lic_plate_state string, vehicle_year bigint, vehicle_defect string, vehicle_type string, vehicle_use string, travel_direction string, maneuver string, towed_i string, fire_i string, occupant_cnt double, exceed_speed_limit_i string, towed_by string, towed_to string, area_00_i string, area_01_i string, area_02_i string, area_03_i string, area_04_i string, area_05_i string, area_06_i string, area_07_i string, area_08_i string, area_09_i string, area_10_i string, area_11_i string, area_12_i string, area_99_i string, first_contact_point string, cmv_id bigint, usdot_no string, ccmc_no string, ilcc_no string, commercial_src string, gvwr double, carrier_name string, carrier_state string, carrier_city string, hazmat_placards_i string, hazmat_name string, un_no string, hazmat_present_i string, hazmat_report_i string, hazmat_report_no string, mcs_report_i string, mcs_report_no string, hazmat_vio_cause_crash_i string, mcs_vio_cause_crash_i string, idot_permit_no string, wide_load_i string, trailer1_width string, trailer2_width string, trailer1_length double, trailer2_length double, total_vehicle_length double, axle_cnt double, vehicle_config string, cargo_body_type string, load_type string, hazmat_out_of_service_i string, mcs_out_of_service_i string, hazmat_class string
+          input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+          location: /user/team33/project/warehouse/traffic_crashes_vehicles
+          output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+          serde name: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+          name: team33_projectdb.vehicles
+          isExternal: true
+
+
+INFO  : Completed compiling command(queryId=hive_20260511134141_62c614cc-a0ce-431a-b2ce-1f88dd19ae92); Time taken: 0.038 seconds
+INFO  : Executing command(queryId=hive_20260511134141_62c614cc-a0ce-431a-b2ce-1f88dd19ae92): CREATE EXTERNAL TABLE vehicles (
+CRASH_UNIT_ID BIGINT,
+CRASH_RECORD_ID STRING,
+CRASH_DATE STRING,
+UNIT_NO BIGINT,
+UNIT_TYPE STRING,
+NUM_PASSENGERS DOUBLE,
+VEHICLE_ID BIGINT,
+CMRC_VEH_I STRING,
+MAKE STRING,
+MODEL STRING,
+LIC_PLATE_STATE STRING,
+VEHICLE_YEAR BIGINT,
+VEHICLE_DEFECT STRING,
+VEHICLE_TYPE STRING,
+VEHICLE_USE STRING,
+TRAVEL_DIRECTION STRING,
+MANEUVER STRING,
+TOWED_I STRING,
+FIRE_I STRING,
+OCCUPANT_CNT DOUBLE,
+EXCEED_SPEED_LIMIT_I STRING,
+TOWED_BY STRING,
+TOWED_TO STRING,
+AREA_00_I STRING,
+AREA_01_I STRING,
+AREA_02_I STRING,
+AREA_03_I STRING,
+AREA_04_I STRING,
+AREA_05_I STRING,
+AREA_06_I STRING,
+AREA_07_I STRING,
+AREA_08_I STRING,
+AREA_09_I STRING,
+AREA_10_I STRING,
+AREA_11_I STRING,
+AREA_12_I STRING,
+AREA_99_I STRING,
+FIRST_CONTACT_POINT STRING,
+CMV_ID BIGINT,
+USDOT_NO STRING,
+CCMC_NO STRING,
+ILCC_NO STRING,
+COMMERCIAL_SRC STRING,
+GVWR DOUBLE,
+CARRIER_NAME STRING,
+CARRIER_STATE STRING,
+CARRIER_CITY STRING,
+HAZMAT_PLACARDS_I STRING,
+HAZMAT_NAME STRING,
+UN_NO STRING,
+HAZMAT_PRESENT_I STRING,
+HAZMAT_REPORT_I STRING,
+HAZMAT_REPORT_NO STRING,
+MCS_REPORT_I STRING,
+MCS_REPORT_NO STRING,
+HAZMAT_VIO_CAUSE_CRASH_I STRING,
+MCS_VIO_CAUSE_CRASH_I STRING,
+IDOT_PERMIT_NO STRING,
+WIDE_LOAD_I STRING,
+TRAILER1_WIDTH STRING,
+TRAILER2_WIDTH STRING,
+TRAILER1_LENGTH DOUBLE,
+TRAILER2_LENGTH DOUBLE,
+TOTAL_VEHICLE_LENGTH DOUBLE,
+AXLE_CNT DOUBLE,
+VEHICLE_CONFIG STRING,
+CARGO_BODY_TYPE STRING,
+LOAD_TYPE STRING,
+HAZMAT_OUT_OF_SERVICE_I STRING,
+MCS_OUT_OF_SERVICE_I STRING,
+HAZMAT_CLASS STRING
+) STORED AS PARQUET
+LOCATION '/user/team33/project/warehouse/traffic_crashes_vehicles'
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=hive_20260511134141_62c614cc-a0ce-431a-b2ce-1f88dd19ae92); Time taken: 0.038 seconds
+INFO  : OK
+No rows affected (0.113 seconds)
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> 
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> CREATE EXTERNAL TABLE people (
+. . . . . . . . . . . . . . . . . . . . . . .>   PERSON_ID STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   PERSON_TYPE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_RECORD_ID STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   VEHICLE_ID BIGINT,
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_DATE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   SEAT_NO BIGINT,
+. . . . . . . . . . . . . . . . . . . . . . .>   CITY STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   STATE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   ZIPCODE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   SEX STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   AGE BIGINT,
+. . . . . . . . . . . . . . . . . . . . . . .>   DRIVERS_LICENSE_STATE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   DRIVERS_LICENSE_CLASS STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   SAFETY_EQUIPMENT STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   AIRBAG_DEPLOYED STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   EJECTION STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   INJURY_CLASSIFICATION STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   HOSPITAL STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   EMS_AGENCY STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   EMS_RUN_NO STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   DRIVER_ACTION STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   DRIVER_VISION STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   PHYSICAL_CONDITION STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   PEDPEDAL_ACTION STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   PEDPEDAL_VISIBILITY STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   PEDPEDAL_LOCATION STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   BAC_RESULT STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   `BAC_RESULT VALUE` DOUBLE,
+. . . . . . . . . . . . . . . . . . . . . . .>   CELL_PHONE_USE STRING
+. . . . . . . . . . . . . . . . . . . . . . .> ) STORED AS PARQUET
+. . . . . . . . . . . . . . . . . . . . . . .> LOCATION '/user/team33/project/warehouse/traffic_crashes_people';
+INFO  : Compiling command(queryId=hive_20260511134142_05d1d77d-c65a-4ff3-a5e6-3ed4e08757c5): CREATE EXTERNAL TABLE people (
+PERSON_ID STRING,
+PERSON_TYPE STRING,
+CRASH_RECORD_ID STRING,
+VEHICLE_ID BIGINT,
+CRASH_DATE STRING,
+SEAT_NO BIGINT,
+CITY STRING,
+STATE STRING,
+ZIPCODE STRING,
+SEX STRING,
+AGE BIGINT,
+DRIVERS_LICENSE_STATE STRING,
+DRIVERS_LICENSE_CLASS STRING,
+SAFETY_EQUIPMENT STRING,
+AIRBAG_DEPLOYED STRING,
+EJECTION STRING,
+INJURY_CLASSIFICATION STRING,
+HOSPITAL STRING,
+EMS_AGENCY STRING,
+EMS_RUN_NO STRING,
+DRIVER_ACTION STRING,
+DRIVER_VISION STRING,
+PHYSICAL_CONDITION STRING,
+PEDPEDAL_ACTION STRING,
+PEDPEDAL_VISIBILITY STRING,
+PEDPEDAL_LOCATION STRING,
+BAC_RESULT STRING,
+`BAC_RESULT VALUE` DOUBLE,
+CELL_PHONE_USE STRING
+) STORED AS PARQUET
+LOCATION '/user/team33/project/warehouse/traffic_crashes_people'
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Returning Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : EXPLAIN output for queryid hive_20260511134142_05d1d77d-c65a-4ff3-a5e6-3ed4e08757c5 : STAGE DEPENDENCIES:
+  Stage-0 is a root stage [DDL]
+
+STAGE PLANS:
+  Stage: Stage-0
+      Create Table Operator:
+        Create Table
+          columns: person_id string, person_type string, crash_record_id string, vehicle_id bigint, crash_date string, seat_no bigint, city string, state string, zipcode string, sex string, age bigint, drivers_license_state string, drivers_license_class string, safety_equipment string, airbag_deployed string, ejection string, injury_classification string, hospital string, ems_agency string, ems_run_no string, driver_action string, driver_vision string, physical_condition string, pedpedal_action string, pedpedal_visibility string, pedpedal_location string, bac_result string, bac_result value double, cell_phone_use string
+          input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+          location: /user/team33/project/warehouse/traffic_crashes_people
+          output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+          serde name: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+          name: team33_projectdb.people
+          isExternal: true
+
+
+INFO  : Completed compiling command(queryId=hive_20260511134142_05d1d77d-c65a-4ff3-a5e6-3ed4e08757c5); Time taken: 0.044 seconds
+INFO  : Executing command(queryId=hive_20260511134142_05d1d77d-c65a-4ff3-a5e6-3ed4e08757c5): CREATE EXTERNAL TABLE people (
+PERSON_ID STRING,
+PERSON_TYPE STRING,
+CRASH_RECORD_ID STRING,
+VEHICLE_ID BIGINT,
+CRASH_DATE STRING,
+SEAT_NO BIGINT,
+CITY STRING,
+STATE STRING,
+ZIPCODE STRING,
+SEX STRING,
+AGE BIGINT,
+DRIVERS_LICENSE_STATE STRING,
+DRIVERS_LICENSE_CLASS STRING,
+SAFETY_EQUIPMENT STRING,
+AIRBAG_DEPLOYED STRING,
+EJECTION STRING,
+INJURY_CLASSIFICATION STRING,
+HOSPITAL STRING,
+EMS_AGENCY STRING,
+EMS_RUN_NO STRING,
+DRIVER_ACTION STRING,
+DRIVER_VISION STRING,
+PHYSICAL_CONDITION STRING,
+PEDPEDAL_ACTION STRING,
+PEDPEDAL_VISIBILITY STRING,
+PEDPEDAL_LOCATION STRING,
+BAC_RESULT STRING,
+`BAC_RESULT VALUE` DOUBLE,
+CELL_PHONE_USE STRING
+) STORED AS PARQUET
+LOCATION '/user/team33/project/warehouse/traffic_crashes_people'
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=hive_20260511134142_05d1d77d-c65a-4ff3-a5e6-3ed4e08757c5); Time taken: 0.047 seconds
+INFO  : OK
+No rows affected (0.138 seconds)
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> 
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> Closing: 0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10001

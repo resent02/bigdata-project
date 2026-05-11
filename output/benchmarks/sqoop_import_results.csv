@@ -1,0 +1,6 @@
+format,codec,import_ms,hdfs_bytes,hdfs_dir
+avro,gzip,197692,517381222,/user/team33/project/benchmarks/avro_gzip
+avro,snappy,168022,821150612,/user/team33/project/benchmarks/avro_snappy
+avro,bzip2,434746,488272013,/user/team33/project/benchmarks/avro_bzip2
+parquet,gzip,194080,376764246,/user/team33/project/benchmarks/parquet_gzip
+parquet,snappy,155241,634529634,/user/team33/project/benchmarks/parquet_snappy

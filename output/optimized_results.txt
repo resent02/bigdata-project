@@ -1,0 +1,1723 @@
+log4j:WARN No appenders could be found for logger (org.apache.hadoop.util.Shell).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+Connecting to jdbc:hive2://hadoop-03.uni.innopolis.ru:10001
+Connected to: Apache Hive (version 3.1.3)
+Driver: Hive JDBC (version 2.3.9)
+Transaction isolation: TRANSACTION_REPEATABLE_READ
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> USE team33_projectdb;
+INFO  : Compiling command(queryId=hive_20260511134143_f317fb12-e3c8-4ad2-bdcb-1852375eba80): USE team33_projectdb
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Returning Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : EXPLAIN output for queryid hive_20260511134143_f317fb12-e3c8-4ad2-bdcb-1852375eba80 : STAGE DEPENDENCIES:
+  Stage-0 is a root stage [DDL]
+
+STAGE PLANS:
+  Stage: Stage-0
+
+
+INFO  : Completed compiling command(queryId=hive_20260511134143_f317fb12-e3c8-4ad2-bdcb-1852375eba80); Time taken: 0.045 seconds
+INFO  : Executing command(queryId=hive_20260511134143_f317fb12-e3c8-4ad2-bdcb-1852375eba80): USE team33_projectdb
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=hive_20260511134143_f317fb12-e3c8-4ad2-bdcb-1852375eba80); Time taken: 0.01 seconds
+INFO  : OK
+No rows affected (0.11 seconds)
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> 
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> DROP TABLE IF EXISTS crashes_opt;
+INFO  : Compiling command(queryId=hive_20260511134143_9125f458-031e-4936-8c5f-40a0ab265974): DROP TABLE IF EXISTS crashes_opt
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Returning Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : EXPLAIN output for queryid hive_20260511134143_9125f458-031e-4936-8c5f-40a0ab265974 : STAGE DEPENDENCIES:
+  Stage-0 is a root stage [DDL]
+
+STAGE PLANS:
+  Stage: Stage-0
+      Drop Table Operator:
+        Drop Table
+          table: crashes_opt
+
+
+INFO  : Completed compiling command(queryId=hive_20260511134143_9125f458-031e-4936-8c5f-40a0ab265974); Time taken: 0.035 seconds
+INFO  : Executing command(queryId=hive_20260511134143_9125f458-031e-4936-8c5f-40a0ab265974): DROP TABLE IF EXISTS crashes_opt
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=hive_20260511134143_9125f458-031e-4936-8c5f-40a0ab265974); Time taken: 0.008 seconds
+INFO  : OK
+No rows affected (0.069 seconds)
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> DROP TABLE IF EXISTS crashes_src;
+INFO  : Compiling command(queryId=hive_20260511134143_67346604-fa75-4459-947c-cee7601628bc): DROP TABLE IF EXISTS crashes_src
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Returning Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : EXPLAIN output for queryid hive_20260511134143_67346604-fa75-4459-947c-cee7601628bc : STAGE DEPENDENCIES:
+  Stage-0 is a root stage [DDL]
+
+STAGE PLANS:
+  Stage: Stage-0
+      Drop Table Operator:
+        Drop Table
+          table: crashes_src
+
+
+INFO  : Completed compiling command(queryId=hive_20260511134143_67346604-fa75-4459-947c-cee7601628bc); Time taken: 0.032 seconds
+INFO  : Executing command(queryId=hive_20260511134143_67346604-fa75-4459-947c-cee7601628bc): DROP TABLE IF EXISTS crashes_src
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=hive_20260511134143_67346604-fa75-4459-947c-cee7601628bc); Time taken: 0.006 seconds
+INFO  : OK
+No rows affected (0.061 seconds)
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> 
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> SET hive.exec.dynamic.partition=true;
+No rows affected (0.003 seconds)
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> SET hive.exec.dynamic.partition.mode=nonstrict;
+No rows affected (0.002 seconds)
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> SET hive.enforce.bucketing=true;
+No rows affected (0.002 seconds)
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> 
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> CREATE EXTERNAL TABLE crashes_src (
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_RECORD_ID STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_DATE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   POSTED_SPEED_LIMIT BIGINT,
+. . . . . . . . . . . . . . . . . . . . . . .>   FIRST_CRASH_TYPE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   TRAFFICWAY_TYPE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   WEATHER_CONDITION STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   LIGHTING_CONDITION STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   ROADWAY_SURFACE_COND STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   ROAD_DEFECT STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_TYPE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   DAMAGE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   INTERSECTION_RELATED_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   WORK_ZONE_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   WORK_ZONE_TYPE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   WORKERS_PRESENT_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   NUM_UNITS BIGINT,
+. . . . . . . . . . . . . . . . . . . . . . .>   MOST_SEVERE_INJURY STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_HOUR BIGINT,
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_DAY_OF_WEEK BIGINT,
+. . . . . . . . . . . . . . . . . . . . . . .>   LATITUDE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   LONGITUDE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_MONTH BIGINT
+. . . . . . . . . . . . . . . . . . . . . . .> ) STORED AS PARQUET
+. . . . . . . . . . . . . . . . . . . . . . .> LOCATION '/user/team33/project/warehouse/traffic_crashes_crashes';
+INFO  : Compiling command(queryId=hive_20260511134144_b946d13d-9232-48dc-9f52-6129217ff833): CREATE EXTERNAL TABLE crashes_src (
+CRASH_RECORD_ID STRING,
+CRASH_DATE STRING,
+POSTED_SPEED_LIMIT BIGINT,
+FIRST_CRASH_TYPE STRING,
+TRAFFICWAY_TYPE STRING,
+WEATHER_CONDITION STRING,
+LIGHTING_CONDITION STRING,
+ROADWAY_SURFACE_COND STRING,
+ROAD_DEFECT STRING,
+CRASH_TYPE STRING,
+DAMAGE STRING,
+INTERSECTION_RELATED_I STRING,
+WORK_ZONE_I STRING,
+WORK_ZONE_TYPE STRING,
+WORKERS_PRESENT_I STRING,
+NUM_UNITS BIGINT,
+MOST_SEVERE_INJURY STRING,
+CRASH_HOUR BIGINT,
+CRASH_DAY_OF_WEEK BIGINT,
+LATITUDE STRING,
+LONGITUDE STRING,
+CRASH_MONTH BIGINT
+) STORED AS PARQUET
+LOCATION '/user/team33/project/warehouse/traffic_crashes_crashes'
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Returning Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : EXPLAIN output for queryid hive_20260511134144_b946d13d-9232-48dc-9f52-6129217ff833 : STAGE DEPENDENCIES:
+  Stage-0 is a root stage [DDL]
+
+STAGE PLANS:
+  Stage: Stage-0
+      Create Table Operator:
+        Create Table
+          columns: crash_record_id string, crash_date string, posted_speed_limit bigint, first_crash_type string, trafficway_type string, weather_condition string, lighting_condition string, roadway_surface_cond string, road_defect string, crash_type string, damage string, intersection_related_i string, work_zone_i string, work_zone_type string, workers_present_i string, num_units bigint, most_severe_injury string, crash_hour bigint, crash_day_of_week bigint, latitude string, longitude string, crash_month bigint
+          input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+          location: /user/team33/project/warehouse/traffic_crashes_crashes
+          output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+          serde name: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+          name: team33_projectdb.crashes_src
+          isExternal: true
+
+
+INFO  : Completed compiling command(queryId=hive_20260511134144_b946d13d-9232-48dc-9f52-6129217ff833); Time taken: 0.031 seconds
+INFO  : Executing command(queryId=hive_20260511134144_b946d13d-9232-48dc-9f52-6129217ff833): CREATE EXTERNAL TABLE crashes_src (
+CRASH_RECORD_ID STRING,
+CRASH_DATE STRING,
+POSTED_SPEED_LIMIT BIGINT,
+FIRST_CRASH_TYPE STRING,
+TRAFFICWAY_TYPE STRING,
+WEATHER_CONDITION STRING,
+LIGHTING_CONDITION STRING,
+ROADWAY_SURFACE_COND STRING,
+ROAD_DEFECT STRING,
+CRASH_TYPE STRING,
+DAMAGE STRING,
+INTERSECTION_RELATED_I STRING,
+WORK_ZONE_I STRING,
+WORK_ZONE_TYPE STRING,
+WORKERS_PRESENT_I STRING,
+NUM_UNITS BIGINT,
+MOST_SEVERE_INJURY STRING,
+CRASH_HOUR BIGINT,
+CRASH_DAY_OF_WEEK BIGINT,
+LATITUDE STRING,
+LONGITUDE STRING,
+CRASH_MONTH BIGINT
+) STORED AS PARQUET
+LOCATION '/user/team33/project/warehouse/traffic_crashes_crashes'
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=hive_20260511134144_b946d13d-9232-48dc-9f52-6129217ff833); Time taken: 0.026 seconds
+INFO  : OK
+No rows affected (0.092 seconds)
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> 
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> CREATE EXTERNAL TABLE crashes_opt (
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_RECORD_ID STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_DATE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   POSTED_SPEED_LIMIT BIGINT,
+. . . . . . . . . . . . . . . . . . . . . . .>   FIRST_CRASH_TYPE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   TRAFFICWAY_TYPE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   WEATHER_CONDITION STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   LIGHTING_CONDITION STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   ROADWAY_SURFACE_COND STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   ROAD_DEFECT STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_TYPE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   DAMAGE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   INTERSECTION_RELATED_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   WORK_ZONE_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   WORK_ZONE_TYPE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   WORKERS_PRESENT_I STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   NUM_UNITS BIGINT,
+. . . . . . . . . . . . . . . . . . . . . . .>   MOST_SEVERE_INJURY STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_HOUR BIGINT,
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_DAY_OF_WEEK BIGINT,
+. . . . . . . . . . . . . . . . . . . . . . .>   LATITUDE STRING,
+. . . . . . . . . . . . . . . . . . . . . . .>   LONGITUDE STRING
+. . . . . . . . . . . . . . . . . . . . . . .> ) PARTITIONED BY (CRASH_MONTH BIGINT)
+. . . . . . . . . . . . . . . . . . . . . . .> CLUSTERED BY (CRASH_RECORD_ID) INTO 7 BUCKETS
+. . . . . . . . . . . . . . . . . . . . . . .> STORED AS PARQUET
+. . . . . . . . . . . . . . . . . . . . . . .> LOCATION '/user/team33/project/hive/warehouse/crashes_opt';
+INFO  : Compiling command(queryId=hive_20260511134144_89214643-d363-492e-975e-e98cdc530d92): CREATE EXTERNAL TABLE crashes_opt (
+CRASH_RECORD_ID STRING,
+CRASH_DATE STRING,
+POSTED_SPEED_LIMIT BIGINT,
+FIRST_CRASH_TYPE STRING,
+TRAFFICWAY_TYPE STRING,
+WEATHER_CONDITION STRING,
+LIGHTING_CONDITION STRING,
+ROADWAY_SURFACE_COND STRING,
+ROAD_DEFECT STRING,
+CRASH_TYPE STRING,
+DAMAGE STRING,
+INTERSECTION_RELATED_I STRING,
+WORK_ZONE_I STRING,
+WORK_ZONE_TYPE STRING,
+WORKERS_PRESENT_I STRING,
+NUM_UNITS BIGINT,
+MOST_SEVERE_INJURY STRING,
+CRASH_HOUR BIGINT,
+CRASH_DAY_OF_WEEK BIGINT,
+LATITUDE STRING,
+LONGITUDE STRING
+) PARTITIONED BY (CRASH_MONTH BIGINT)
+CLUSTERED BY (CRASH_RECORD_ID) INTO 7 BUCKETS
+STORED AS PARQUET
+LOCATION '/user/team33/project/hive/warehouse/crashes_opt'
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Returning Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : EXPLAIN output for queryid hive_20260511134144_89214643-d363-492e-975e-e98cdc530d92 : STAGE DEPENDENCIES:
+  Stage-0 is a root stage [DDL]
+
+STAGE PLANS:
+  Stage: Stage-0
+      Create Table Operator:
+        Create Table
+          bucket columns: crash_record_id
+          columns: crash_record_id string, crash_date string, posted_speed_limit bigint, first_crash_type string, trafficway_type string, weather_condition string, lighting_condition string, roadway_surface_cond string, road_defect string, crash_type string, damage string, intersection_related_i string, work_zone_i string, work_zone_type string, workers_present_i string, num_units bigint, most_severe_injury string, crash_hour bigint, crash_day_of_week bigint, latitude string, longitude string
+          input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+          location: /user/team33/project/hive/warehouse/crashes_opt
+          # buckets: 7
+          output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+          partition columns: CRASH_MONTH bigint
+          serde name: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+          name: team33_projectdb.crashes_opt
+          isExternal: true
+
+
+INFO  : Completed compiling command(queryId=hive_20260511134144_89214643-d363-492e-975e-e98cdc530d92); Time taken: 0.034 seconds
+INFO  : Executing command(queryId=hive_20260511134144_89214643-d363-492e-975e-e98cdc530d92): CREATE EXTERNAL TABLE crashes_opt (
+CRASH_RECORD_ID STRING,
+CRASH_DATE STRING,
+POSTED_SPEED_LIMIT BIGINT,
+FIRST_CRASH_TYPE STRING,
+TRAFFICWAY_TYPE STRING,
+WEATHER_CONDITION STRING,
+LIGHTING_CONDITION STRING,
+ROADWAY_SURFACE_COND STRING,
+ROAD_DEFECT STRING,
+CRASH_TYPE STRING,
+DAMAGE STRING,
+INTERSECTION_RELATED_I STRING,
+WORK_ZONE_I STRING,
+WORK_ZONE_TYPE STRING,
+WORKERS_PRESENT_I STRING,
+NUM_UNITS BIGINT,
+MOST_SEVERE_INJURY STRING,
+CRASH_HOUR BIGINT,
+CRASH_DAY_OF_WEEK BIGINT,
+LATITUDE STRING,
+LONGITUDE STRING
+) PARTITIONED BY (CRASH_MONTH BIGINT)
+CLUSTERED BY (CRASH_RECORD_ID) INTO 7 BUCKETS
+STORED AS PARQUET
+LOCATION '/user/team33/project/hive/warehouse/crashes_opt'
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=hive_20260511134144_89214643-d363-492e-975e-e98cdc530d92); Time taken: 0.027 seconds
+INFO  : OK
+No rows affected (0.095 seconds)
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> 
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> INSERT OVERWRITE TABLE crashes_opt PARTITION (CRASH_MONTH)
+. . . . . . . . . . . . . . . . . . . . . . .> SELECT
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_RECORD_ID, CRASH_DATE, POSTED_SPEED_LIMIT, FIRST_CRASH_TYPE,
+. . . . . . . . . . . . . . . . . . . . . . .>   TRAFFICWAY_TYPE, WEATHER_CONDITION, LIGHTING_CONDITION,
+. . . . . . . . . . . . . . . . . . . . . . .>   ROADWAY_SURFACE_COND, ROAD_DEFECT, CRASH_TYPE, DAMAGE,
+. . . . . . . . . . . . . . . . . . . . . . .>   INTERSECTION_RELATED_I, WORK_ZONE_I, WORK_ZONE_TYPE,
+. . . . . . . . . . . . . . . . . . . . . . .>   WORKERS_PRESENT_I, NUM_UNITS, MOST_SEVERE_INJURY, CRASH_HOUR,
+. . . . . . . . . . . . . . . . . . . . . . .>   CRASH_DAY_OF_WEEK, LATITUDE, LONGITUDE, CRASH_MONTH
+. . . . . . . . . . . . . . . . . . . . . . .> FROM crashes_src;
+INFO  : Compiling command(queryId=hive_20260511134144_150fd35c-b218-4af3-8c4c-a3587398881a): INSERT OVERWRITE TABLE crashes_opt PARTITION (CRASH_MONTH)
+SELECT
+CRASH_RECORD_ID, CRASH_DATE, POSTED_SPEED_LIMIT, FIRST_CRASH_TYPE,
+TRAFFICWAY_TYPE, WEATHER_CONDITION, LIGHTING_CONDITION,
+ROADWAY_SURFACE_COND, ROAD_DEFECT, CRASH_TYPE, DAMAGE,
+INTERSECTION_RELATED_I, WORK_ZONE_I, WORK_ZONE_TYPE,
+WORKERS_PRESENT_I, NUM_UNITS, MOST_SEVERE_INJURY, CRASH_HOUR,
+CRASH_DAY_OF_WEEK, LATITUDE, LONGITUDE, CRASH_MONTH
+FROM crashes_src
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Returning Hive schema: Schema(fieldSchemas:[FieldSchema(name:crash_record_id, type:string, comment:null), FieldSchema(name:crash_date, type:string, comment:null), FieldSchema(name:posted_speed_limit, type:bigint, comment:null), FieldSchema(name:first_crash_type, type:string, comment:null), FieldSchema(name:trafficway_type, type:string, comment:null), FieldSchema(name:weather_condition, type:string, comment:null), FieldSchema(name:lighting_condition, type:string, comment:null), FieldSchema(name:roadway_surface_cond, type:string, comment:null), FieldSchema(name:road_defect, type:string, comment:null), FieldSchema(name:crash_type, type:string, comment:null), FieldSchema(name:damage, type:string, comment:null), FieldSchema(name:intersection_related_i, type:string, comment:null), FieldSchema(name:work_zone_i, type:string, comment:null), FieldSchema(name:work_zone_type, type:string, comment:null), FieldSchema(name:workers_present_i, type:string, comment:null), FieldSchema(name:num_units, type:bigint, comment:null), FieldSchema(name:most_severe_injury, type:string, comment:null), FieldSchema(name:crash_hour, type:bigint, comment:null), FieldSchema(name:crash_day_of_week, type:bigint, comment:null), FieldSchema(name:latitude, type:string, comment:null), FieldSchema(name:longitude, type:string, comment:null), FieldSchema(name:crash_month, type:bigint, comment:null)], properties:null)
+INFO  : EXPLAIN output for queryid hive_20260511134144_150fd35c-b218-4af3-8c4c-a3587398881a : STAGE DEPENDENCIES:
+  Stage-1 is a root stage [MAPRED]
+  Stage-2 depends on stages: Stage-1 [DEPENDENCY_COLLECTION]
+  Stage-0 depends on stages: Stage-2 [MOVE]
+  Stage-3 depends on stages: Stage-0 [STATS]
+
+STAGE PLANS:
+  Stage: Stage-1
+    Tez
+      DagId: hive_20260511134144_150fd35c-b218-4af3-8c4c-a3587398881a:7128
+      Edges:
+        Reducer 2 <- Map 1 (CUSTOM_SIMPLE_EDGE)
+        Reducer 3 <- Reducer 2 (SIMPLE_EDGE)
+      DagName: hive_20260511134144_150fd35c-b218-4af3-8c4c-a3587398881a:7128
+      Vertices:
+        Map 1 
+            Map Operator Tree:
+                TableScan
+                  alias: crashes_src
+                  Statistics: Num rows: 1064259 Data size: 2047635328 Basic stats: COMPLETE Column stats: NONE
+                  GatherStats: false
+                  Select Operator
+                    expressions: crash_record_id (type: string), crash_date (type: string), posted_speed_limit (type: bigint), first_crash_type (type: string), trafficway_type (type: string), weather_condition (type: string), lighting_condition (type: string), roadway_surface_cond (type: string), road_defect (type: string), crash_type (type: string), damage (type: string), intersection_related_i (type: string), work_zone_i (type: string), work_zone_type (type: string), workers_present_i (type: string), num_units (type: bigint), most_severe_injury (type: string), crash_hour (type: bigint), crash_day_of_week (type: bigint), latitude (type: string), longitude (type: string), crash_month (type: bigint)
+                    outputColumnNames: _col0, _col1, _col2, _col3, _col4, _col5, _col6, _col7, _col8, _col9, _col10, _col11, _col12, _col13, _col14, _col15, _col16, _col17, _col18, _col19, _col20, _col21
+                    Statistics: Num rows: 1064259 Data size: 2047635328 Basic stats: COMPLETE Column stats: NONE
+                    Reduce Output Operator
+                      null sort order: 
+                      sort order: 
+                      Map-reduce partition columns: _col0 (type: string)
+                      Statistics: Num rows: 1064259 Data size: 2047635328 Basic stats: COMPLETE Column stats: NONE
+                      tag: -1
+                      value expressions: _col0 (type: string), _col1 (type: string), _col2 (type: bigint), _col3 (type: string), _col4 (type: string), _col5 (type: string), _col6 (type: string), _col7 (type: string), _col8 (type: string), _col9 (type: string), _col10 (type: string), _col11 (type: string), _col12 (type: string), _col13 (type: string), _col14 (type: string), _col15 (type: bigint), _col16 (type: string), _col17 (type: bigint), _col18 (type: bigint), _col19 (type: string), _col20 (type: string), _col21 (type: bigint)
+                      auto parallelism: false
+            Execution mode: vectorized
+            Path -> Alias:
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/warehouse/traffic_crashes_crashes [crashes_src]
+            Path -> Partition:
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/warehouse/traffic_crashes_crashes 
+                Partition
+                  base file name: traffic_crashes_crashes
+                  input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                  output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                  properties:
+                    EXTERNAL TRUE
+                    bucket_count -1
+                    bucketing_version 2
+                    column.name.delimiter ,
+                    columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude,crash_month
+                    columns.comments 
+                    columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string:bigint
+                    file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/warehouse/traffic_crashes_crashes
+                    name team33_projectdb.crashes_src
+                    numFiles 1
+                    serialization.ddl struct crashes_src { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude, i64 crash_month}
+                    serialization.format 1
+                    serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    totalSize 204763532
+                    transient_lastDdlTime 1778496104
+                  serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                
+                    input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    properties:
+                      EXTERNAL TRUE
+                      bucket_count -1
+                      bucketing_version 2
+                      column.name.delimiter ,
+                      columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude,crash_month
+                      columns.comments 
+                      columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string:bigint
+                      file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                      file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                      location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/warehouse/traffic_crashes_crashes
+                      name team33_projectdb.crashes_src
+                      numFiles 1
+                      serialization.ddl struct crashes_src { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude, i64 crash_month}
+                      serialization.format 1
+                      serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                      totalSize 204763532
+                      transient_lastDdlTime 1778496104
+                    serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    name: team33_projectdb.crashes_src
+                  name: team33_projectdb.crashes_src
+            Truncated Path -> Alias:
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/warehouse/traffic_crashes_crashes [crashes_src]
+        Reducer 2 
+            Needs Tagging: false
+            Reduce Operator Tree:
+              Select Operator
+                expressions: VALUE._col0 (type: string), VALUE._col1 (type: string), VALUE._col2 (type: bigint), VALUE._col3 (type: string), VALUE._col4 (type: string), VALUE._col5 (type: string), VALUE._col6 (type: string), VALUE._col7 (type: string), VALUE._col8 (type: string), VALUE._col9 (type: string), VALUE._col10 (type: string), VALUE._col11 (type: string), VALUE._col12 (type: string), VALUE._col13 (type: string), VALUE._col14 (type: string), VALUE._col15 (type: bigint), VALUE._col16 (type: string), VALUE._col17 (type: bigint), VALUE._col18 (type: bigint), VALUE._col19 (type: string), VALUE._col20 (type: string), VALUE._col21 (type: bigint)
+                outputColumnNames: _col0, _col1, _col2, _col3, _col4, _col5, _col6, _col7, _col8, _col9, _col10, _col11, _col12, _col13, _col14, _col15, _col16, _col17, _col18, _col19, _col20, _col21
+                Statistics: Num rows: 1064259 Data size: 2047635328 Basic stats: COMPLETE Column stats: NONE
+                File Output Operator
+                  compressed: false
+                  GlobalTableId: 1
+                  directory: hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/.hive-staging_hive_2026-05-11_13-41-44_398_3523382249080844952-3683/-ext-10000
+                  NumFilesPerFileSink: 1
+                  Statistics: Num rows: 1064259 Data size: 2047635328 Basic stats: COMPLETE Column stats: NONE
+                  Stats Publishing Key Prefix: hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/.hive-staging_hive_2026-05-11_13-41-44_398_3523382249080844952-3683/-ext-10000/
+                  table:
+                      input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                      output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                      properties:
+                        EXTERNAL TRUE
+                        bucket_count 7
+                        bucket_field_name crash_record_id
+                        bucketing_version 2
+                        column.name.delimiter ,
+                        columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                        columns.comments 
+                        columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                        file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                        file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                        location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt
+                        name team33_projectdb.crashes_opt
+                        partition_columns crash_month
+                        partition_columns.types bigint
+                        serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                        serialization.format 1
+                        serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                        transient_lastDdlTime 1778496104
+                      serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                      name: team33_projectdb.crashes_opt
+                  TotalFiles: 1
+                  GatherStats: true
+                  MultiFileSpray: false
+                Select Operator
+                  expressions: _col0 (type: string), _col1 (type: string), _col2 (type: bigint), _col3 (type: string), _col4 (type: string), _col5 (type: string), _col6 (type: string), _col7 (type: string), _col8 (type: string), _col9 (type: string), _col10 (type: string), _col11 (type: string), _col12 (type: string), _col13 (type: string), _col14 (type: string), _col15 (type: bigint), _col16 (type: string), _col17 (type: bigint), _col18 (type: bigint), _col19 (type: string), _col20 (type: string), _col21 (type: bigint)
+                  outputColumnNames: crash_record_id, crash_date, posted_speed_limit, first_crash_type, trafficway_type, weather_condition, lighting_condition, roadway_surface_cond, road_defect, crash_type, damage, intersection_related_i, work_zone_i, work_zone_type, workers_present_i, num_units, most_severe_injury, crash_hour, crash_day_of_week, latitude, longitude, crash_month
+                  Statistics: Num rows: 1064259 Data size: 2047635328 Basic stats: COMPLETE Column stats: NONE
+                  Group By Operator
+                    aggregations: compute_stats(crash_record_id, 'hll'), compute_stats(crash_date, 'hll'), compute_stats(posted_speed_limit, 'hll'), compute_stats(first_crash_type, 'hll'), compute_stats(trafficway_type, 'hll'), compute_stats(weather_condition, 'hll'), compute_stats(lighting_condition, 'hll'), compute_stats(roadway_surface_cond, 'hll'), compute_stats(road_defect, 'hll'), compute_stats(crash_type, 'hll'), compute_stats(damage, 'hll'), compute_stats(intersection_related_i, 'hll'), compute_stats(work_zone_i, 'hll'), compute_stats(work_zone_type, 'hll'), compute_stats(workers_present_i, 'hll'), compute_stats(num_units, 'hll'), compute_stats(most_severe_injury, 'hll'), compute_stats(crash_hour, 'hll'), compute_stats(crash_day_of_week, 'hll'), compute_stats(latitude, 'hll'), compute_stats(longitude, 'hll')
+                    keys: crash_month (type: bigint)
+                    mode: hash
+                    outputColumnNames: _col0, _col1, _col2, _col3, _col4, _col5, _col6, _col7, _col8, _col9, _col10, _col11, _col12, _col13, _col14, _col15, _col16, _col17, _col18, _col19, _col20, _col21
+                    Statistics: Num rows: 1064259 Data size: 2047635328 Basic stats: COMPLETE Column stats: NONE
+                    Reduce Output Operator
+                      key expressions: _col0 (type: bigint)
+                      null sort order: a
+                      sort order: +
+                      Map-reduce partition columns: _col0 (type: bigint)
+                      Statistics: Num rows: 1064259 Data size: 2047635328 Basic stats: COMPLETE Column stats: NONE
+                      tag: -1
+                      value expressions: _col1 (type: struct<columntype:string,maxlength:bigint,sumlength:bigint,count:bigint,countnulls:bigint,bitvector:binary>), _col2 (type: struct<columntype:string,maxlength:bigint,sumlength:bigint,count:bigint,countnulls:bigint,bitvector:binary>), _col3 (type: struct<columntype:string,min:bigint,max:bigint,countnulls:bigint,bitvector:binary>), _col4 (type: struct<columntype:string,maxlength:bigint,sumlength:bigint,count:bigint,countnulls:bigint,bitvector:binary>), _col5 (type: struct<columntype:string,maxlength:bigint,sumlength:bigint,count:bigint,countnulls:bigint,bitvector:binary>), _col6 (type: struct<columntype:string,maxlength:bigint,sumlength:bigint,count:bigint,countnulls:bigint,bitvector:binary>), _col7 (type: struct<columntype:string,maxlength:bigint,sumlength:bigint,count:bigint,countnulls:bigint,bitvector:binary>), _col8 (type: struct<columntype:string,maxlength:bigint,sumlength:bigint,count:bigint,countnulls:bigint,bitvector:binary>), _col9 (type: struct<columntype:string,maxlength:bigint,sumlength:bigint,count:bigint,countnulls:bigint,bitvector:binary>), _col10 (type: struct<columntype:string,maxlength:bigint,sumlength:bigint,count:bigint,countnulls:bigint,bitvector:binary>), _col11 (type: struct<columntype:string,maxlength:bigint,sumlength:bigint,count:bigint,countnulls:bigint,bitvector:binary>), _col12 (type: struct<columntype:string,maxlength:bigint,sumlength:bigint,count:bigint,countnulls:bigint,bitvector:binary>), _col13 (type: struct<columntype:string,maxlength:bigint,sumlength:bigint,count:bigint,countnulls:bigint,bitvector:binary>), _col14 (type: struct<columntype:string,maxlength:bigint,sumlength:bigint,count:bigint,countnulls:bigint,bitvector:binary>), _col15 (type: struct<columntype:string,maxlength:bigint,sumlength:bigint,count:bigint,countnulls:bigint,bitvector:binary>), _col16 (type: struct<columntype:string,min:bigint,max:bigint,countnulls:bigint,bitvector:binary>), _col17 (type: struct<columntype:string,maxlength:bigint,sumlength:bigint,count:bigint,countnulls:bigint,bitvector:binary>), _col18 (type: struct<columntype:string,min:bigint,max:bigint,countnulls:bigint,bitvector:binary>), _col19 (type: struct<columntype:string,min:bigint,max:bigint,countnulls:bigint,bitvector:binary>), _col20 (type: struct<columntype:string,maxlength:bigint,sumlength:bigint,count:bigint,countnulls:bigint,bitvector:binary>), _col21 (type: struct<columntype:string,maxlength:bigint,sumlength:bigint,count:bigint,countnulls:bigint,bitvector:binary>)
+                      auto parallelism: true
+        Reducer 3 
+            Needs Tagging: false
+            Reduce Operator Tree:
+              Group By Operator
+                aggregations: compute_stats(VALUE._col0), compute_stats(VALUE._col1), compute_stats(VALUE._col2), compute_stats(VALUE._col3), compute_stats(VALUE._col4), compute_stats(VALUE._col5), compute_stats(VALUE._col6), compute_stats(VALUE._col7), compute_stats(VALUE._col8), compute_stats(VALUE._col9), compute_stats(VALUE._col10), compute_stats(VALUE._col11), compute_stats(VALUE._col12), compute_stats(VALUE._col13), compute_stats(VALUE._col14), compute_stats(VALUE._col15), compute_stats(VALUE._col16), compute_stats(VALUE._col17), compute_stats(VALUE._col18), compute_stats(VALUE._col19), compute_stats(VALUE._col20)
+                keys: KEY._col0 (type: bigint)
+                mode: mergepartial
+                outputColumnNames: _col0, _col1, _col2, _col3, _col4, _col5, _col6, _col7, _col8, _col9, _col10, _col11, _col12, _col13, _col14, _col15, _col16, _col17, _col18, _col19, _col20, _col21
+                Statistics: Num rows: 532129 Data size: 1023816701 Basic stats: COMPLETE Column stats: NONE
+                Select Operator
+                  expressions: _col1 (type: struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>), _col2 (type: struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>), _col3 (type: struct<columntype:string,min:bigint,max:bigint,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>), _col4 (type: struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>), _col5 (type: struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>), _col6 (type: struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>), _col7 (type: struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>), _col8 (type: struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>), _col9 (type: struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>), _col10 (type: struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>), _col11 (type: struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>), _col12 (type: struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>), _col13 (type: struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>), _col14 (type: struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>), _col15 (type: struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>), _col16 (type: struct<columntype:string,min:bigint,max:bigint,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>), _col17 (type: struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>), _col18 (type: struct<columntype:string,min:bigint,max:bigint,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>), _col19 (type: struct<columntype:string,min:bigint,max:bigint,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>), _col20 (type: struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>), _col21 (type: struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>), _col0 (type: bigint)
+                  outputColumnNames: _col0, _col1, _col2, _col3, _col4, _col5, _col6, _col7, _col8, _col9, _col10, _col11, _col12, _col13, _col14, _col15, _col16, _col17, _col18, _col19, _col20, _col21
+                  Statistics: Num rows: 532129 Data size: 1023816701 Basic stats: COMPLETE Column stats: NONE
+                  File Output Operator
+                    compressed: false
+                    GlobalTableId: 0
+                    directory: hdfs://hadoop-02.uni.innopolis.ru:8020/tmp/hive/team33/45d1f73b-2c55-4fed-a733-8e3b957686ed/hive_2026-05-11_13-41-44_617_6105669302167367886-3683/-mr-10000/.hive-staging_hive_2026-05-11_13-41-44_617_6105669302167367886-3683/-ext-10001
+                    NumFilesPerFileSink: 1
+                    Statistics: Num rows: 532129 Data size: 1023816701 Basic stats: COMPLETE Column stats: NONE
+                    Stats Publishing Key Prefix: hdfs://hadoop-02.uni.innopolis.ru:8020/tmp/hive/team33/45d1f73b-2c55-4fed-a733-8e3b957686ed/hive_2026-05-11_13-41-44_617_6105669302167367886-3683/-mr-10000/.hive-staging_hive_2026-05-11_13-41-44_617_6105669302167367886-3683/-ext-10001/
+                    table:
+                        input format: org.apache.hadoop.mapred.SequenceFileInputFormat
+                        output format: org.apache.hadoop.hive.ql.io.HiveSequenceFileOutputFormat
+                        properties:
+                          columns _col0,_col1,_col2,_col3,_col4,_col5,_col6,_col7,_col8,_col9,_col10,_col11,_col12,_col13,_col14,_col15,_col16,_col17,_col18,_col19,_col20,_col21
+                          columns.types struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>:struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>:struct<columntype:string,min:bigint,max:bigint,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>:struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>:struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>:struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>:struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>:struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>:struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>:struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>:struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>:struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>:struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>:struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>:struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>:struct<columntype:string,min:bigint,max:bigint,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>:struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>:struct<columntype:string,min:bigint,max:bigint,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>:struct<columntype:string,min:bigint,max:bigint,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>:struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>:struct<columntype:string,maxlength:bigint,avglength:double,countnulls:bigint,numdistinctvalues:bigint,ndvbitvector:binary>:bigint
+                          escape.delim \
+                          hive.serialization.extend.additional.nesting.levels true
+                          serialization.escape.crlf true
+                          serialization.format 1
+                          serialization.lib org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe
+                        serde: org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe
+                    TotalFiles: 1
+                    GatherStats: false
+                    MultiFileSpray: false
+
+  Stage: Stage-2
+    Dependency Collection
+
+  Stage: Stage-0
+    Move Operator
+      tables:
+          partition:
+            crash_month 
+          replace: true
+          source: hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/.hive-staging_hive_2026-05-11_13-41-44_398_3523382249080844952-3683/-ext-10000
+          table:
+              input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+              output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+              properties:
+                EXTERNAL TRUE
+                bucket_count 7
+                bucket_field_name crash_record_id
+                bucketing_version 2
+                column.name.delimiter ,
+                columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                columns.comments 
+                columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt
+                name team33_projectdb.crashes_opt
+                partition_columns crash_month
+                partition_columns.types bigint
+                serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                serialization.format 1
+                serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                transient_lastDdlTime 1778496104
+              serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+              name: team33_projectdb.crashes_opt
+
+  Stage: Stage-3
+    Stats Work
+      Basic Stats Work:
+          Stats Aggregation Key Prefix: hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/.hive-staging_hive_2026-05-11_13-41-44_398_3523382249080844952-3683/-ext-10000/
+      Column Stats Desc:
+          Columns: crash_record_id, crash_date, posted_speed_limit, first_crash_type, trafficway_type, weather_condition, lighting_condition, roadway_surface_cond, road_defect, crash_type, damage, intersection_related_i, work_zone_i, work_zone_type, workers_present_i, num_units, most_severe_injury, crash_hour, crash_day_of_week, latitude, longitude
+          Column Types: string, string, bigint, string, string, string, string, string, string, string, string, string, string, string, string, bigint, string, bigint, bigint, string, string
+          Table: team33_projectdb.crashes_opt
+          Is Table Level Stats: false
+
+
+INFO  : Completed compiling command(queryId=hive_20260511134144_150fd35c-b218-4af3-8c4c-a3587398881a); Time taken: 0.269 seconds
+INFO  : Executing command(queryId=hive_20260511134144_150fd35c-b218-4af3-8c4c-a3587398881a): INSERT OVERWRITE TABLE crashes_opt PARTITION (CRASH_MONTH)
+SELECT
+CRASH_RECORD_ID, CRASH_DATE, POSTED_SPEED_LIMIT, FIRST_CRASH_TYPE,
+TRAFFICWAY_TYPE, WEATHER_CONDITION, LIGHTING_CONDITION,
+ROADWAY_SURFACE_COND, ROAD_DEFECT, CRASH_TYPE, DAMAGE,
+INTERSECTION_RELATED_I, WORK_ZONE_I, WORK_ZONE_TYPE,
+WORKERS_PRESENT_I, NUM_UNITS, MOST_SEVERE_INJURY, CRASH_HOUR,
+CRASH_DAY_OF_WEEK, LATITUDE, LONGITUDE, CRASH_MONTH
+FROM crashes_src
+INFO  : Query ID = hive_20260511134144_150fd35c-b218-4af3-8c4c-a3587398881a
+INFO  : Total jobs = 1
+INFO  : Launching Job 1 out of 1
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Subscribed to counters: [] for queryId: hive_20260511134144_150fd35c-b218-4af3-8c4c-a3587398881a
+INFO  : Tez session hasn't been created yet. Opening session
+INFO  : Dag name: INSERT OVERWRITE TABLE crashes...crashes_src (Stage-1)
+INFO  : Status: Running (Executing on YARN cluster with App id application_1777989965680_7668)
+
+[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1            container        INITED      4          0        0        4       0       0  
+Reducer 2        container        INITED      7          0        0        7       0       0  
+Reducer 3        container        INITED      8          0        0        8       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/03  [>>--------------------------] 0%    ELAPSED TIME: 2.09 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1            container       RUNNING      4          0        4        0       0       0  
+Reducer 2        container        INITED      7          0        0        7       0       0  
+Reducer 3        container        INITED      8          0        0        8       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/03  [>>--------------------------] 0%    ELAPSED TIME: 2.59 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1            container       RUNNING      4          0        4        0       0       0  
+Reducer 2        container        INITED      7          0        0        7       0       0  
+Reducer 3        container        INITED      8          0        0        8       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/03  [>>--------------------------] 0%    ELAPSED TIME: 3.09 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 .....      container       RUNNING      4          2        2        0       0       0  
+Reducer 2        container       RUNNING      7          0        2        5       0       0  
+Reducer 3        container        INITED      8          0        0        8       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/03  [==>>------------------------] 10%   ELAPSED TIME: 4.10 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 .....      container       RUNNING      4          2        2        0       0       0  
+Reducer 2        container       RUNNING      7          0        2        5       0       0  
+Reducer 3        container        INITED      8          0        0        8       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/03  [==>>------------------------] 10%   ELAPSED TIME: 5.10 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 .....      container       RUNNING      4          2        1        1       0       0  
+Reducer 2        container       RUNNING      7          0        2        5       0       0  
+Reducer 3        container        INITED      8          0        0        8       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/03  [==>>------------------------] 10%   ELAPSED TIME: 6.10 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 .......    container       RUNNING      4          3        1        0       0       0  
+Reducer 2        container       RUNNING      7          0        4        3       0       0  
+Reducer 3        container        INITED      8          0        0        8       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/03  [====>>----------------------] 15%   ELAPSED TIME: 7.11 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 .......... container     SUCCEEDED      4          4        0        0       0       0  
+Reducer 2        container       RUNNING      7          0        6        1       0       0  
+Reducer 3        container        INITED      8          0        0        8       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 01/03  [=====>>---------------------] 21%   ELAPSED TIME: 8.11 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 .......... container     SUCCEEDED      4          4        0        0       0       0  
+Reducer 2        container       RUNNING      7          0        7        0       0       0  
+Reducer 3        container        INITED      8          0        0        8       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 01/03  [=====>>---------------------] 21%   ELAPSED TIME: 9.11 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 .......... container     SUCCEEDED      4          4        0        0       0       0  
+Reducer 2        container       RUNNING      7          0        7        0       0       0  
+Reducer 3        container        INITED      8          0        0        8       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 01/03  [=====>>---------------------] 21%   ELAPSED TIME: 10.12 s    
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 .......... container     SUCCEEDED      4          4        0        0       0       0  
+Reducer 2        container       RUNNING      7          1        6        0       0       0  
+Reducer 3        container       RUNNING      8          0        2        6       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 01/03  [======>>--------------------] 26%   ELAPSED TIME: 11.12 s    
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 .......... container     SUCCEEDED      4          4        0        0       0       0  
+Reducer 2 .      container       RUNNING      7          2        5        0       0       0  
+Reducer 3        container       RUNNING      8          0        3        5       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 01/03  [========>>------------------] 31%   ELAPSED TIME: 12.12 s    
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 .......... container     SUCCEEDED      4          4        0        0       0       0  
+Reducer 2 ..     container       RUNNING      7          3        4        0       0       0  
+Reducer 3        container       RUNNING      8          0        4        4       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 01/03  [=========>>-----------------] 36%   ELAPSED TIME: 13.12 s    
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 .......... container     SUCCEEDED      4          4        0        0       0       0  
+Reducer 2 ....   container       RUNNING      7          5        2        0       0       0  
+Reducer 3        container       RUNNING      8          0        6        2       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 01/03  [============>>--------------] 47%   ELAPSED TIME: 14.63 s    
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 .......... container     SUCCEEDED      4          4        0        0       0       0  
+Reducer 2 ....   container       RUNNING      7          5        2        0       0       0  
+Reducer 3        container       RUNNING      8          0        7        1       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 01/03  [============>>--------------] 47%   ELAPSED TIME: 16.13 s    
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 .......... container     SUCCEEDED      4          4        0        0       0       0  
+Reducer 2 .....  container       RUNNING      7          6        1        0       0       0  
+Reducer 3        container       RUNNING      8          0        7        1       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 01/03  [=============>>-------------] 52%   ELAPSED TIME: 17.63 s    
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 .......... container     SUCCEEDED      4          4        0        0       0       0  
+Reducer 2 ...... container     SUCCEEDED      7          7        0        0       0       0  
+Reducer 3 ...... container     SUCCEEDED      8          8        0        0       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 03/03  [==========================>>] 100%  ELAPSED TIME: 19.14 s    
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 .......... container     SUCCEEDED      4          4        0        0       0       0  
+Reducer 2 ...... container     SUCCEEDED      7          7        0        0       0       0  
+Reducer 3 ...... container     SUCCEEDED      8          8        0        0       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 03/03  [==========================>>] 100%  ELAPSED TIME: 20.64 s    
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 .......... container     SUCCEEDED      4          4        0        0       0       0  
+Reducer 2 ...... container     SUCCEEDED      7          7        0        0       0       0  
+Reducer 3 ...... container     SUCCEEDED      8          8        0        0       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 03/03  [==========================>>] 100%  ELAPSED TIME: 22.14 s    
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 .......... container     SUCCEEDED      4          4        0        0       0       0  
+Reducer 2 ...... container     SUCCEEDED      7          7        0        0       0       0  
+Reducer 3 ...... container     SUCCEEDED      8          8        0        0       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 03/03  [==========================>>] 100%  ELAPSED TIME: 23.65 s    
+[22;0m[2K----------------------------------------------------------------------------------------------
+[9A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 .......... container     SUCCEEDED      4          4        0        0       0       0  
+Reducer 2 ...... container     SUCCEEDED      7          7        0        0       0       0  
+Reducer 3 ...... container     SUCCEEDED      8          8        0        0       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 03/03  [==========================>>] 100%  ELAPSED TIME: 24.78 s    
+[22;0m[2K----------------------------------------------------------------------------------------------
+INFO  : Starting task [Stage-2:DEPENDENCY_COLLECTION] in serial mode
+INFO  : Starting task [Stage-0:MOVE] in serial mode
+INFO  : Loading data to table team33_projectdb.crashes_opt partition (crash_month=null) from hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/.hive-staging_hive_2026-05-11_13-41-44_398_3523382249080844952-3683/-ext-10000
+INFO  : 
+
+INFO  : 	 Time taken to load dynamic partitions: 2.158 seconds
+INFO  : 	 Time taken for adding to write entity : 0.003 seconds
+INFO  : Starting task [Stage-3:STATS] in serial mode
+INFO  : Completed executing command(queryId=hive_20260511134144_150fd35c-b218-4af3-8c4c-a3587398881a); Time taken: 31.848 seconds
+INFO  : OK
+No rows affected (32.17 seconds)
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> 
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> SELECT COUNT(*) FROM crashes_opt;
+INFO  : Compiling command(queryId=hive_20260511134216_a56fd80b-39eb-443f-bcea-a1ae122cd613): SELECT COUNT(*) FROM crashes_opt
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Returning Hive schema: Schema(fieldSchemas:[FieldSchema(name:_c0, type:bigint, comment:null)], properties:null)
+INFO  : EXPLAIN output for queryid hive_20260511134216_a56fd80b-39eb-443f-bcea-a1ae122cd613 : STAGE DEPENDENCIES:
+  Stage-1 is a root stage [MAPRED]
+  Stage-0 depends on stages: Stage-1 [FETCH]
+
+STAGE PLANS:
+  Stage: Stage-1
+    Tez
+      DagId: hive_20260511134216_a56fd80b-39eb-443f-bcea-a1ae122cd613:7131
+      Edges:
+        Reducer 2 <- Map 1 (CUSTOM_SIMPLE_EDGE)
+      DagName: hive_20260511134216_a56fd80b-39eb-443f-bcea-a1ae122cd613:7131
+      Vertices:
+        Map 1 
+            Map Operator Tree:
+                TableScan
+                  alias: crashes_opt
+                  Statistics: Num rows: 1045043 Data size: 21945903 Basic stats: COMPLETE Column stats: NONE
+                  GatherStats: false
+                  Select Operator
+                    Statistics: Num rows: 1045043 Data size: 21945903 Basic stats: COMPLETE Column stats: NONE
+                    Group By Operator
+                      aggregations: count()
+                      mode: hash
+                      outputColumnNames: _col0
+                      Statistics: Num rows: 1 Data size: 8 Basic stats: COMPLETE Column stats: NONE
+                      Reduce Output Operator
+                        null sort order: 
+                        sort order: 
+                        Statistics: Num rows: 1 Data size: 8 Basic stats: COMPLETE Column stats: NONE
+                        tag: -1
+                        value expressions: _col0 (type: bigint)
+                        auto parallelism: false
+            Execution mode: vectorized
+            Path -> Alias:
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=1 [crashes_opt]
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=10 [crashes_opt]
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=11 [crashes_opt]
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=12 [crashes_opt]
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=2 [crashes_opt]
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=3 [crashes_opt]
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=4 [crashes_opt]
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=5 [crashes_opt]
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=6 [crashes_opt]
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=7 [crashes_opt]
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=8 [crashes_opt]
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=9 [crashes_opt]
+            Path -> Partition:
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=1 
+                Partition
+                  base file name: crash_month=1
+                  input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                  output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                  partition values:
+                    crash_month 1
+                  properties:
+                    COLUMN_STATS_ACCURATE {"BASIC_STATS":"true","COLUMN_STATS":{"crash_date":"true","crash_day_of_week":"true","crash_hour":"true","crash_record_id":"true","crash_type":"true","damage":"true","first_crash_type":"true","intersection_related_i":"true","latitude":"true","lighting_condition":"true","longitude":"true","most_severe_injury":"true","num_units":"true","posted_speed_limit":"true","road_defect":"true","roadway_surface_cond":"true","trafficway_type":"true","weather_condition":"true","work_zone_i":"true","work_zone_type":"true","workers_present_i":"true"}}
+                    bucket_count 7
+                    bucket_field_name crash_record_id
+                    column.name.delimiter ,
+                    columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                    columns.comments 
+                    columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                    file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=1
+                    name team33_projectdb.crashes_opt
+                    numFiles 7
+                    numRows 83753
+                    partition_columns crash_month
+                    partition_columns.types bigint
+                    rawDataSize 1758813
+                    serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                    serialization.format 1
+                    serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    totalSize 15918234
+                    transient_lastDdlTime 1778496133
+                  serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                
+                    input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    properties:
+                      EXTERNAL TRUE
+                      bucket_count 7
+                      bucket_field_name crash_record_id
+                      bucketing_version 2
+                      column.name.delimiter ,
+                      columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                      columns.comments 
+                      columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                      file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                      file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                      location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt
+                      name team33_projectdb.crashes_opt
+                      partition_columns crash_month
+                      partition_columns.types bigint
+                      serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                      serialization.format 1
+                      serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                      transient_lastDdlTime 1778496104
+                    serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    name: team33_projectdb.crashes_opt
+                  name: team33_projectdb.crashes_opt
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=10 
+                Partition
+                  base file name: crash_month=10
+                  input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                  output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                  partition values:
+                    crash_month 10
+                  properties:
+                    COLUMN_STATS_ACCURATE {"BASIC_STATS":"true","COLUMN_STATS":{"crash_date":"true","crash_day_of_week":"true","crash_hour":"true","crash_record_id":"true","crash_type":"true","damage":"true","first_crash_type":"true","intersection_related_i":"true","latitude":"true","lighting_condition":"true","longitude":"true","most_severe_injury":"true","num_units":"true","posted_speed_limit":"true","road_defect":"true","roadway_surface_cond":"true","trafficway_type":"true","weather_condition":"true","work_zone_i":"true","work_zone_type":"true","workers_present_i":"true"}}
+                    bucket_count 7
+                    bucket_field_name crash_record_id
+                    column.name.delimiter ,
+                    columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                    columns.comments 
+                    columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                    file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=10
+                    name team33_projectdb.crashes_opt
+                    numFiles 7
+                    numRows 95745
+                    partition_columns crash_month
+                    partition_columns.types bigint
+                    rawDataSize 2010645
+                    serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                    serialization.format 1
+                    serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    totalSize 18166090
+                    transient_lastDdlTime 1778496133
+                  serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                
+                    input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    properties:
+                      EXTERNAL TRUE
+                      bucket_count 7
+                      bucket_field_name crash_record_id
+                      bucketing_version 2
+                      column.name.delimiter ,
+                      columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                      columns.comments 
+                      columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                      file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                      file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                      location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt
+                      name team33_projectdb.crashes_opt
+                      partition_columns crash_month
+                      partition_columns.types bigint
+                      serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                      serialization.format 1
+                      serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                      transient_lastDdlTime 1778496104
+                    serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    name: team33_projectdb.crashes_opt
+                  name: team33_projectdb.crashes_opt
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=11 
+                Partition
+                  base file name: crash_month=11
+                  input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                  output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                  partition values:
+                    crash_month 11
+                  properties:
+                    COLUMN_STATS_ACCURATE {"BASIC_STATS":"true","COLUMN_STATS":{"crash_date":"true","crash_day_of_week":"true","crash_hour":"true","crash_record_id":"true","crash_type":"true","damage":"true","first_crash_type":"true","intersection_related_i":"true","latitude":"true","lighting_condition":"true","longitude":"true","most_severe_injury":"true","num_units":"true","posted_speed_limit":"true","road_defect":"true","roadway_surface_cond":"true","trafficway_type":"true","weather_condition":"true","work_zone_i":"true","work_zone_type":"true","workers_present_i":"true"}}
+                    bucket_count 7
+                    bucket_field_name crash_record_id
+                    column.name.delimiter ,
+                    columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                    columns.comments 
+                    columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                    file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=11
+                    name team33_projectdb.crashes_opt
+                    numFiles 7
+                    numRows 86729
+                    partition_columns crash_month
+                    partition_columns.types bigint
+                    rawDataSize 1821309
+                    serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                    serialization.format 1
+                    serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    totalSize 16475541
+                    transient_lastDdlTime 1778496133
+                  serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                
+                    input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    properties:
+                      EXTERNAL TRUE
+                      bucket_count 7
+                      bucket_field_name crash_record_id
+                      bucketing_version 2
+                      column.name.delimiter ,
+                      columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                      columns.comments 
+                      columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                      file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                      file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                      location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt
+                      name team33_projectdb.crashes_opt
+                      partition_columns crash_month
+                      partition_columns.types bigint
+                      serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                      serialization.format 1
+                      serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                      transient_lastDdlTime 1778496104
+                    serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    name: team33_projectdb.crashes_opt
+                  name: team33_projectdb.crashes_opt
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=12 
+                Partition
+                  base file name: crash_month=12
+                  input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                  output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                  partition values:
+                    crash_month 12
+                  properties:
+                    COLUMN_STATS_ACCURATE {"BASIC_STATS":"true","COLUMN_STATS":{"crash_date":"true","crash_day_of_week":"true","crash_hour":"true","crash_record_id":"true","crash_type":"true","damage":"true","first_crash_type":"true","intersection_related_i":"true","latitude":"true","lighting_condition":"true","longitude":"true","most_severe_injury":"true","num_units":"true","posted_speed_limit":"true","road_defect":"true","roadway_surface_cond":"true","trafficway_type":"true","weather_condition":"true","work_zone_i":"true","work_zone_type":"true","workers_present_i":"true"}}
+                    bucket_count 7
+                    bucket_field_name crash_record_id
+                    column.name.delimiter ,
+                    columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                    columns.comments 
+                    columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                    file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=12
+                    name team33_projectdb.crashes_opt
+                    numFiles 7
+                    numRows 88247
+                    partition_columns crash_month
+                    partition_columns.types bigint
+                    rawDataSize 1853187
+                    serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                    serialization.format 1
+                    serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    totalSize 16745004
+                    transient_lastDdlTime 1778496133
+                  serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                
+                    input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    properties:
+                      EXTERNAL TRUE
+                      bucket_count 7
+                      bucket_field_name crash_record_id
+                      bucketing_version 2
+                      column.name.delimiter ,
+                      columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                      columns.comments 
+                      columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                      file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                      file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                      location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt
+                      name team33_projectdb.crashes_opt
+                      partition_columns crash_month
+                      partition_columns.types bigint
+                      serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                      serialization.format 1
+                      serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                      transient_lastDdlTime 1778496104
+                    serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    name: team33_projectdb.crashes_opt
+                  name: team33_projectdb.crashes_opt
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=2 
+                Partition
+                  base file name: crash_month=2
+                  input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                  output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                  partition values:
+                    crash_month 2
+                  properties:
+                    COLUMN_STATS_ACCURATE {"BASIC_STATS":"true","COLUMN_STATS":{"crash_date":"true","crash_day_of_week":"true","crash_hour":"true","crash_record_id":"true","crash_type":"true","damage":"true","first_crash_type":"true","intersection_related_i":"true","latitude":"true","lighting_condition":"true","longitude":"true","most_severe_injury":"true","num_units":"true","posted_speed_limit":"true","road_defect":"true","roadway_surface_cond":"true","trafficway_type":"true","weather_condition":"true","work_zone_i":"true","work_zone_type":"true","workers_present_i":"true"}}
+                    bucket_count 7
+                    bucket_field_name crash_record_id
+                    column.name.delimiter ,
+                    columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                    columns.comments 
+                    columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                    file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=2
+                    name team33_projectdb.crashes_opt
+                    numFiles 7
+                    numRows 80872
+                    partition_columns crash_month
+                    partition_columns.types bigint
+                    rawDataSize 1698312
+                    serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                    serialization.format 1
+                    serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    totalSize 15370863
+                    transient_lastDdlTime 1778496133
+                  serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                
+                    input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    properties:
+                      EXTERNAL TRUE
+                      bucket_count 7
+                      bucket_field_name crash_record_id
+                      bucketing_version 2
+                      column.name.delimiter ,
+                      columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                      columns.comments 
+                      columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                      file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                      file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                      location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt
+                      name team33_projectdb.crashes_opt
+                      partition_columns crash_month
+                      partition_columns.types bigint
+                      serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                      serialization.format 1
+                      serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                      transient_lastDdlTime 1778496104
+                    serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    name: team33_projectdb.crashes_opt
+                  name: team33_projectdb.crashes_opt
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=3 
+                Partition
+                  base file name: crash_month=3
+                  input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                  output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                  partition values:
+                    crash_month 3
+                  properties:
+                    COLUMN_STATS_ACCURATE {"BASIC_STATS":"true","COLUMN_STATS":{"crash_date":"true","crash_day_of_week":"true","crash_hour":"true","crash_record_id":"true","crash_type":"true","damage":"true","first_crash_type":"true","intersection_related_i":"true","latitude":"true","lighting_condition":"true","longitude":"true","most_severe_injury":"true","num_units":"true","posted_speed_limit":"true","road_defect":"true","roadway_surface_cond":"true","trafficway_type":"true","weather_condition":"true","work_zone_i":"true","work_zone_type":"true","workers_present_i":"true"}}
+                    bucket_count 7
+                    bucket_field_name crash_record_id
+                    column.name.delimiter ,
+                    columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                    columns.comments 
+                    columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                    file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=3
+                    name team33_projectdb.crashes_opt
+                    numFiles 7
+                    numRows 85204
+                    partition_columns crash_month
+                    partition_columns.types bigint
+                    rawDataSize 1789284
+                    serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                    serialization.format 1
+                    serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    totalSize 16185039
+                    transient_lastDdlTime 1778496133
+                  serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                
+                    input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    properties:
+                      EXTERNAL TRUE
+                      bucket_count 7
+                      bucket_field_name crash_record_id
+                      bucketing_version 2
+                      column.name.delimiter ,
+                      columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                      columns.comments 
+                      columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                      file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                      file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                      location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt
+                      name team33_projectdb.crashes_opt
+                      partition_columns crash_month
+                      partition_columns.types bigint
+                      serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                      serialization.format 1
+                      serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                      transient_lastDdlTime 1778496104
+                    serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    name: team33_projectdb.crashes_opt
+                  name: team33_projectdb.crashes_opt
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=4 
+                Partition
+                  base file name: crash_month=4
+                  input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                  output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                  partition values:
+                    crash_month 4
+                  properties:
+                    COLUMN_STATS_ACCURATE {"BASIC_STATS":"true","COLUMN_STATS":{"crash_date":"true","crash_day_of_week":"true","crash_hour":"true","crash_record_id":"true","crash_type":"true","damage":"true","first_crash_type":"true","intersection_related_i":"true","latitude":"true","lighting_condition":"true","longitude":"true","most_severe_injury":"true","num_units":"true","posted_speed_limit":"true","road_defect":"true","roadway_surface_cond":"true","trafficway_type":"true","weather_condition":"true","work_zone_i":"true","work_zone_type":"true","workers_present_i":"true"}}
+                    bucket_count 7
+                    bucket_field_name crash_record_id
+                    column.name.delimiter ,
+                    columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                    columns.comments 
+                    columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                    file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=4
+                    name team33_projectdb.crashes_opt
+                    numFiles 7
+                    numRows 78618
+                    partition_columns crash_month
+                    partition_columns.types bigint
+                    rawDataSize 1650978
+                    serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                    serialization.format 1
+                    serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    totalSize 14941427
+                    transient_lastDdlTime 1778496133
+                  serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                
+                    input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    properties:
+                      EXTERNAL TRUE
+                      bucket_count 7
+                      bucket_field_name crash_record_id
+                      bucketing_version 2
+                      column.name.delimiter ,
+                      columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                      columns.comments 
+                      columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                      file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                      file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                      location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt
+                      name team33_projectdb.crashes_opt
+                      partition_columns crash_month
+                      partition_columns.types bigint
+                      serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                      serialization.format 1
+                      serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                      transient_lastDdlTime 1778496104
+                    serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    name: team33_projectdb.crashes_opt
+                  name: team33_projectdb.crashes_opt
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=5 
+                Partition
+                  base file name: crash_month=5
+                  input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                  output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                  partition values:
+                    crash_month 5
+                  properties:
+                    COLUMN_STATS_ACCURATE {"BASIC_STATS":"true","COLUMN_STATS":{"crash_date":"true","crash_day_of_week":"true","crash_hour":"true","crash_record_id":"true","crash_type":"true","damage":"true","first_crash_type":"true","intersection_related_i":"true","latitude":"true","lighting_condition":"true","longitude":"true","most_severe_injury":"true","num_units":"true","posted_speed_limit":"true","road_defect":"true","roadway_surface_cond":"true","trafficway_type":"true","weather_condition":"true","work_zone_i":"true","work_zone_type":"true","workers_present_i":"true"}}
+                    bucket_count 7
+                    bucket_field_name crash_record_id
+                    column.name.delimiter ,
+                    columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                    columns.comments 
+                    columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                    file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=5
+                    name team33_projectdb.crashes_opt
+                    numFiles 7
+                    numRows 87376
+                    partition_columns crash_month
+                    partition_columns.types bigint
+                    rawDataSize 1834896
+                    serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                    serialization.format 1
+                    serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    totalSize 16594349
+                    transient_lastDdlTime 1778496133
+                  serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                
+                    input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    properties:
+                      EXTERNAL TRUE
+                      bucket_count 7
+                      bucket_field_name crash_record_id
+                      bucketing_version 2
+                      column.name.delimiter ,
+                      columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                      columns.comments 
+                      columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                      file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                      file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                      location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt
+                      name team33_projectdb.crashes_opt
+                      partition_columns crash_month
+                      partition_columns.types bigint
+                      serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                      serialization.format 1
+                      serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                      transient_lastDdlTime 1778496104
+                    serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    name: team33_projectdb.crashes_opt
+                  name: team33_projectdb.crashes_opt
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=6 
+                Partition
+                  base file name: crash_month=6
+                  input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                  output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                  partition values:
+                    crash_month 6
+                  properties:
+                    COLUMN_STATS_ACCURATE {"BASIC_STATS":"true","COLUMN_STATS":{"crash_date":"true","crash_day_of_week":"true","crash_hour":"true","crash_record_id":"true","crash_type":"true","damage":"true","first_crash_type":"true","intersection_related_i":"true","latitude":"true","lighting_condition":"true","longitude":"true","most_severe_injury":"true","num_units":"true","posted_speed_limit":"true","road_defect":"true","roadway_surface_cond":"true","trafficway_type":"true","weather_condition":"true","work_zone_i":"true","work_zone_type":"true","workers_present_i":"true"}}
+                    bucket_count 7
+                    bucket_field_name crash_record_id
+                    column.name.delimiter ,
+                    columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                    columns.comments 
+                    columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                    file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=6
+                    name team33_projectdb.crashes_opt
+                    numFiles 7
+                    numRows 87802
+                    partition_columns crash_month
+                    partition_columns.types bigint
+                    rawDataSize 1843842
+                    serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                    serialization.format 1
+                    serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    totalSize 16662696
+                    transient_lastDdlTime 1778496133
+                  serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                
+                    input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    properties:
+                      EXTERNAL TRUE
+                      bucket_count 7
+                      bucket_field_name crash_record_id
+                      bucketing_version 2
+                      column.name.delimiter ,
+                      columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                      columns.comments 
+                      columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                      file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                      file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                      location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt
+                      name team33_projectdb.crashes_opt
+                      partition_columns crash_month
+                      partition_columns.types bigint
+                      serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                      serialization.format 1
+                      serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                      transient_lastDdlTime 1778496104
+                    serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    name: team33_projectdb.crashes_opt
+                  name: team33_projectdb.crashes_opt
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=7 
+                Partition
+                  base file name: crash_month=7
+                  input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                  output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                  partition values:
+                    crash_month 7
+                  properties:
+                    COLUMN_STATS_ACCURATE {"BASIC_STATS":"true","COLUMN_STATS":{"crash_date":"true","crash_day_of_week":"true","crash_hour":"true","crash_record_id":"true","crash_type":"true","damage":"true","first_crash_type":"true","intersection_related_i":"true","latitude":"true","lighting_condition":"true","longitude":"true","most_severe_injury":"true","num_units":"true","posted_speed_limit":"true","road_defect":"true","roadway_surface_cond":"true","trafficway_type":"true","weather_condition":"true","work_zone_i":"true","work_zone_type":"true","workers_present_i":"true"}}
+                    bucket_count 7
+                    bucket_field_name crash_record_id
+                    column.name.delimiter ,
+                    columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                    columns.comments 
+                    columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                    file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=7
+                    name team33_projectdb.crashes_opt
+                    numFiles 7
+                    numRows 88399
+                    partition_columns crash_month
+                    partition_columns.types bigint
+                    rawDataSize 1856379
+                    serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                    serialization.format 1
+                    serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    totalSize 16762540
+                    transient_lastDdlTime 1778496133
+                  serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                
+                    input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    properties:
+                      EXTERNAL TRUE
+                      bucket_count 7
+                      bucket_field_name crash_record_id
+                      bucketing_version 2
+                      column.name.delimiter ,
+                      columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                      columns.comments 
+                      columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                      file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                      file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                      location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt
+                      name team33_projectdb.crashes_opt
+                      partition_columns crash_month
+                      partition_columns.types bigint
+                      serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                      serialization.format 1
+                      serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                      transient_lastDdlTime 1778496104
+                    serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    name: team33_projectdb.crashes_opt
+                  name: team33_projectdb.crashes_opt
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=8 
+                Partition
+                  base file name: crash_month=8
+                  input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                  output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                  partition values:
+                    crash_month 8
+                  properties:
+                    COLUMN_STATS_ACCURATE {"BASIC_STATS":"true","COLUMN_STATS":{"crash_date":"true","crash_day_of_week":"true","crash_hour":"true","crash_record_id":"true","crash_type":"true","damage":"true","first_crash_type":"true","intersection_related_i":"true","latitude":"true","lighting_condition":"true","longitude":"true","most_severe_injury":"true","num_units":"true","posted_speed_limit":"true","road_defect":"true","roadway_surface_cond":"true","trafficway_type":"true","weather_condition":"true","work_zone_i":"true","work_zone_type":"true","workers_present_i":"true"}}
+                    bucket_count 7
+                    bucket_field_name crash_record_id
+                    column.name.delimiter ,
+                    columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                    columns.comments 
+                    columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                    file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=8
+                    name team33_projectdb.crashes_opt
+                    numFiles 7
+                    numRows 91023
+                    partition_columns crash_month
+                    partition_columns.types bigint
+                    rawDataSize 1911483
+                    serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                    serialization.format 1
+                    serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    totalSize 17271793
+                    transient_lastDdlTime 1778496133
+                  serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                
+                    input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    properties:
+                      EXTERNAL TRUE
+                      bucket_count 7
+                      bucket_field_name crash_record_id
+                      bucketing_version 2
+                      column.name.delimiter ,
+                      columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                      columns.comments 
+                      columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                      file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                      file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                      location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt
+                      name team33_projectdb.crashes_opt
+                      partition_columns crash_month
+                      partition_columns.types bigint
+                      serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                      serialization.format 1
+                      serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                      transient_lastDdlTime 1778496104
+                    serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    name: team33_projectdb.crashes_opt
+                  name: team33_projectdb.crashes_opt
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=9 
+                Partition
+                  base file name: crash_month=9
+                  input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                  output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                  partition values:
+                    crash_month 9
+                  properties:
+                    COLUMN_STATS_ACCURATE {"BASIC_STATS":"true","COLUMN_STATS":{"crash_date":"true","crash_day_of_week":"true","crash_hour":"true","crash_record_id":"true","crash_type":"true","damage":"true","first_crash_type":"true","intersection_related_i":"true","latitude":"true","lighting_condition":"true","longitude":"true","most_severe_injury":"true","num_units":"true","posted_speed_limit":"true","road_defect":"true","roadway_surface_cond":"true","trafficway_type":"true","weather_condition":"true","work_zone_i":"true","work_zone_type":"true","workers_present_i":"true"}}
+                    bucket_count 7
+                    bucket_field_name crash_record_id
+                    column.name.delimiter ,
+                    columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                    columns.comments 
+                    columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                    file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=9
+                    name team33_projectdb.crashes_opt
+                    numFiles 7
+                    numRows 91275
+                    partition_columns crash_month
+                    partition_columns.types bigint
+                    rawDataSize 1916775
+                    serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                    serialization.format 1
+                    serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    totalSize 17321650
+                    transient_lastDdlTime 1778496133
+                  serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                
+                    input format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                    output format: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                    properties:
+                      EXTERNAL TRUE
+                      bucket_count 7
+                      bucket_field_name crash_record_id
+                      bucketing_version 2
+                      column.name.delimiter ,
+                      columns crash_record_id,crash_date,posted_speed_limit,first_crash_type,trafficway_type,weather_condition,lighting_condition,roadway_surface_cond,road_defect,crash_type,damage,intersection_related_i,work_zone_i,work_zone_type,workers_present_i,num_units,most_severe_injury,crash_hour,crash_day_of_week,latitude,longitude
+                      columns.comments 
+                      columns.types string:string:bigint:string:string:string:string:string:string:string:string:string:string:string:string:bigint:string:bigint:bigint:string:string
+                      file.inputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+                      file.outputformat org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+                      location hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt
+                      name team33_projectdb.crashes_opt
+                      partition_columns crash_month
+                      partition_columns.types bigint
+                      serialization.ddl struct crashes_opt { string crash_record_id, string crash_date, i64 posted_speed_limit, string first_crash_type, string trafficway_type, string weather_condition, string lighting_condition, string roadway_surface_cond, string road_defect, string crash_type, string damage, string intersection_related_i, string work_zone_i, string work_zone_type, string workers_present_i, i64 num_units, string most_severe_injury, i64 crash_hour, i64 crash_day_of_week, string latitude, string longitude}
+                      serialization.format 1
+                      serialization.lib org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                      transient_lastDdlTime 1778496104
+                    serde: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+                    name: team33_projectdb.crashes_opt
+                  name: team33_projectdb.crashes_opt
+            Truncated Path -> Alias:
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=1 [crashes_opt]
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=10 [crashes_opt]
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=11 [crashes_opt]
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=12 [crashes_opt]
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=2 [crashes_opt]
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=3 [crashes_opt]
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=4 [crashes_opt]
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=5 [crashes_opt]
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=6 [crashes_opt]
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=7 [crashes_opt]
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=8 [crashes_opt]
+              hdfs://hadoop-02.uni.innopolis.ru:8020/user/team33/project/hive/warehouse/crashes_opt/crash_month=9 [crashes_opt]
+        Reducer 2 
+            Execution mode: vectorized
+            Needs Tagging: false
+            Reduce Operator Tree:
+              Group By Operator
+                aggregations: count(VALUE._col0)
+                mode: mergepartial
+                outputColumnNames: _col0
+                Statistics: Num rows: 1 Data size: 8 Basic stats: COMPLETE Column stats: NONE
+                File Output Operator
+                  compressed: false
+                  GlobalTableId: 0
+                  directory: hdfs://hadoop-02.uni.innopolis.ru:8020/tmp/hive/team33/45d1f73b-2c55-4fed-a733-8e3b957686ed/hive_2026-05-11_13-42-16_606_4086382414685744496-3683/-mr-10001/.hive-staging_hive_2026-05-11_13-42-16_606_4086382414685744496-3683/-ext-10002
+                  NumFilesPerFileSink: 1
+                  Statistics: Num rows: 1 Data size: 8 Basic stats: COMPLETE Column stats: NONE
+                  Stats Publishing Key Prefix: hdfs://hadoop-02.uni.innopolis.ru:8020/tmp/hive/team33/45d1f73b-2c55-4fed-a733-8e3b957686ed/hive_2026-05-11_13-42-16_606_4086382414685744496-3683/-mr-10001/.hive-staging_hive_2026-05-11_13-42-16_606_4086382414685744496-3683/-ext-10002/
+                  table:
+                      input format: org.apache.hadoop.mapred.SequenceFileInputFormat
+                      output format: org.apache.hadoop.hive.ql.io.HiveSequenceFileOutputFormat
+                      properties:
+                        columns _col0
+                        columns.types bigint
+                        escape.delim \
+                        hive.serialization.extend.additional.nesting.levels true
+                        serialization.escape.crlf true
+                        serialization.format 1
+                        serialization.lib org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe
+                      serde: org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe
+                  TotalFiles: 1
+                  GatherStats: false
+                  MultiFileSpray: false
+
+  Stage: Stage-0
+    Fetch Operator
+      limit: -1
+      Processor Tree:
+        ListSink
+
+
+INFO  : Completed compiling command(queryId=hive_20260511134216_a56fd80b-39eb-443f-bcea-a1ae122cd613); Time taken: 1.223 seconds
+INFO  : Executing command(queryId=hive_20260511134216_a56fd80b-39eb-443f-bcea-a1ae122cd613): SELECT COUNT(*) FROM crashes_opt
+INFO  : Query ID = hive_20260511134216_a56fd80b-39eb-443f-bcea-a1ae122cd613
+INFO  : Total jobs = 1
+INFO  : Launching Job 1 out of 1
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Subscribed to counters: [] for queryId: hive_20260511134216_a56fd80b-39eb-443f-bcea-a1ae122cd613
+INFO  : Session is already open
+INFO  : Dag name: SELECT COUNT(*) FROM crashes_opt (Stage-1)
+INFO  : Status: Running (Executing on YARN cluster with App id application_1777989965680_7668)
+
+[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1            container       RUNNING      5          0        1        4       0       0  
+Reducer 2        container        INITED      1          0        0        1       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/02  [>>--------------------------] 0%    ELAPSED TIME: 1.29 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[8A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 ..         container       RUNNING      5          1        0        4       0       0  
+Reducer 2        container        INITED      1          0        0        1       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/02  [====>>----------------------] 16%   ELAPSED TIME: 1.79 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[8A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 ..         container       RUNNING      5          1        1        3       0       0  
+Reducer 2        container        INITED      1          0        0        1       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/02  [====>>----------------------] 16%   ELAPSED TIME: 2.30 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[8A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 ....       container       RUNNING      5          2        0        3       0       0  
+Reducer 2        container        INITED      1          0        0        1       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/02  [========>>------------------] 33%   ELAPSED TIME: 2.80 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[8A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 ....       container       RUNNING      5          2        1        2       0       0  
+Reducer 2        container        INITED      1          0        0        1       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/02  [========>>------------------] 33%   ELAPSED TIME: 3.30 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[8A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 ......     container       RUNNING      5          3        0        2       0       0  
+Reducer 2        container        INITED      1          0        0        1       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/02  [=============>>-------------] 50%   ELAPSED TIME: 3.81 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[8A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 ......     container       RUNNING      5          3        0        2       0       0  
+Reducer 2        container        INITED      1          0        0        1       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/02  [=============>>-------------] 50%   ELAPSED TIME: 4.31 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[8A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 ......     container       RUNNING      5          3        1        1       0       0  
+Reducer 2        container        INITED      1          0        0        1       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/02  [=============>>-------------] 50%   ELAPSED TIME: 4.81 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[8A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 ........   container       RUNNING      5          4        0        1       0       0  
+Reducer 2        container       RUNNING      1          0        1        0       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/02  [=================>>---------] 66%   ELAPSED TIME: 5.32 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[8A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 ........   container       RUNNING      5          4        1        0       0       0  
+Reducer 2        container       RUNNING      1          0        1        0       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/02  [=================>>---------] 66%   ELAPSED TIME: 5.82 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[8A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 ........   container       RUNNING      5          4        1        0       0       0  
+Reducer 2        container       RUNNING      1          0        1        0       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/02  [=================>>---------] 66%   ELAPSED TIME: 6.32 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[8A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 ........   container       RUNNING      5          4        1        0       0       0  
+Reducer 2        container       RUNNING      1          0        1        0       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/02  [=================>>---------] 66%   ELAPSED TIME: 6.83 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[8A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 ........   container       RUNNING      5          4        1        0       0       0  
+Reducer 2        container       RUNNING      1          0        1        0       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 00/02  [=================>>---------] 66%   ELAPSED TIME: 7.33 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+[8A[2K----------------------------------------------------------------------------------------------
+[2K[36;1m        VERTICES      MODE        STATUS  TOTAL  COMPLETED  RUNNING  PENDING  FAILED  KILLED  
+[22;0m[2K----------------------------------------------------------------------------------------------
+[2KMap 1 .......... container     SUCCEEDED      5          5        0        0       0       0  
+Reducer 2 ...... container     SUCCEEDED      1          1        0        0       0       0  
+[2K----------------------------------------------------------------------------------------------
+[2K[31;1mVERTICES: 02/02  [==========================>>] 100%  ELAPSED TIME: 7.76 s     
+[22;0m[2K----------------------------------------------------------------------------------------------
+INFO  : Completed executing command(queryId=hive_20260511134216_a56fd80b-39eb-443f-bcea-a1ae122cd613); Time taken: 7.924 seconds
+INFO  : OK
++----------+
+|   _c0    |
++----------+
+| 1045043  |
++----------+
+1 row selected (9.291 seconds)
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> 
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> DROP TABLE IF EXISTS crashes_src;
+INFO  : Compiling command(queryId=hive_20260511134225_e629c4d9-3355-4cbd-848d-17b9e20ed4a9): DROP TABLE IF EXISTS crashes_src
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Returning Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : EXPLAIN output for queryid hive_20260511134225_e629c4d9-3355-4cbd-848d-17b9e20ed4a9 : STAGE DEPENDENCIES:
+  Stage-0 is a root stage [DDL]
+
+STAGE PLANS:
+  Stage: Stage-0
+      Drop Table Operator:
+        Drop Table
+          table: crashes_src
+
+
+INFO  : Completed compiling command(queryId=hive_20260511134225_e629c4d9-3355-4cbd-848d-17b9e20ed4a9); Time taken: 0.116 seconds
+INFO  : Executing command(queryId=hive_20260511134225_e629c4d9-3355-4cbd-848d-17b9e20ed4a9): DROP TABLE IF EXISTS crashes_src
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=hive_20260511134225_e629c4d9-3355-4cbd-848d-17b9e20ed4a9); Time taken: 0.212 seconds
+INFO  : OK
+No rows affected (0.376 seconds)
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> DROP TABLE IF EXISTS crashes;
+INFO  : Compiling command(queryId=hive_20260511134226_f1d1ca3e-4e17-4240-a823-1a67850e7f8c): DROP TABLE IF EXISTS crashes
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Returning Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : EXPLAIN output for queryid hive_20260511134226_f1d1ca3e-4e17-4240-a823-1a67850e7f8c : STAGE DEPENDENCIES:
+  Stage-0 is a root stage [DDL]
+
+STAGE PLANS:
+  Stage: Stage-0
+      Drop Table Operator:
+        Drop Table
+          table: crashes
+
+
+INFO  : Completed compiling command(queryId=hive_20260511134226_f1d1ca3e-4e17-4240-a823-1a67850e7f8c); Time taken: 0.076 seconds
+INFO  : Executing command(queryId=hive_20260511134226_f1d1ca3e-4e17-4240-a823-1a67850e7f8c): DROP TABLE IF EXISTS crashes
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=hive_20260511134226_f1d1ca3e-4e17-4240-a823-1a67850e7f8c); Time taken: 0.241 seconds
+INFO  : OK
+No rows affected (0.368 seconds)
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> DROP TABLE IF EXISTS vehicles;
+INFO  : Compiling command(queryId=hive_20260511134226_c05fa4d6-5a29-48b7-9fdf-33a4c8e8dcb2): DROP TABLE IF EXISTS vehicles
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Returning Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : EXPLAIN output for queryid hive_20260511134226_c05fa4d6-5a29-48b7-9fdf-33a4c8e8dcb2 : STAGE DEPENDENCIES:
+  Stage-0 is a root stage [DDL]
+
+STAGE PLANS:
+  Stage: Stage-0
+      Drop Table Operator:
+        Drop Table
+          table: vehicles
+
+
+INFO  : Completed compiling command(queryId=hive_20260511134226_c05fa4d6-5a29-48b7-9fdf-33a4c8e8dcb2); Time taken: 0.085 seconds
+INFO  : Executing command(queryId=hive_20260511134226_c05fa4d6-5a29-48b7-9fdf-33a4c8e8dcb2): DROP TABLE IF EXISTS vehicles
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=hive_20260511134226_c05fa4d6-5a29-48b7-9fdf-33a4c8e8dcb2); Time taken: 0.258 seconds
+INFO  : OK
+No rows affected (0.39 seconds)
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> DROP TABLE IF EXISTS people;
+INFO  : Compiling command(queryId=hive_20260511134227_376b72b8-d31e-4f64-8d0b-1be0babd3414): DROP TABLE IF EXISTS people
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Returning Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : EXPLAIN output for queryid hive_20260511134227_376b72b8-d31e-4f64-8d0b-1be0babd3414 : STAGE DEPENDENCIES:
+  Stage-0 is a root stage [DDL]
+
+STAGE PLANS:
+  Stage: Stage-0
+      Drop Table Operator:
+        Drop Table
+          table: people
+
+
+INFO  : Completed compiling command(queryId=hive_20260511134227_376b72b8-d31e-4f64-8d0b-1be0babd3414); Time taken: 0.089 seconds
+INFO  : Executing command(queryId=hive_20260511134227_376b72b8-d31e-4f64-8d0b-1be0babd3414): DROP TABLE IF EXISTS people
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=hive_20260511134227_376b72b8-d31e-4f64-8d0b-1be0babd3414); Time taken: 0.215 seconds
+INFO  : OK
+No rows affected (0.351 seconds)
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> 
+0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10> Closing: 0: jdbc:hive2://hadoop-03.uni.innopolis.ru:10001
